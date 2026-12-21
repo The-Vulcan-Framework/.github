@@ -145,7 +145,7 @@ body:
         - Braille Display
         - Keyboard Only
         - Other
-        - None
+        - No Assistive Technology
     validations:
       required: false
 

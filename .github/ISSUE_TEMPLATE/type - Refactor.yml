@@ -353,7 +353,7 @@ body:
       label: "Risk Level"
       description: Select the estimated regression risk associated with this refactoring.
       options:
-        - None
+        - No Identified Risk
         - Low
         - Medium
         - High

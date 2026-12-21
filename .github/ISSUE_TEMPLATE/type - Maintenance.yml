@@ -284,7 +284,7 @@ body:
       label: "Risk Level"
       description: Select the estimated risk associated with this maintenance.
       options:
-        - None
+        - No Identified Risk
         - Low
         - Medium
         - High
