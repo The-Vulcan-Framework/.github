@@ -1,0 +1,382 @@
+name: ⚠️ Deprecation
+description: Mark existing APIs, crates, features, components, or configurations as deprecated within The Vulcan Framework ecosystem.
+type: Deprecation
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to formally deprecate existing functionality
+        while preserving compatibility during the migration period.
+
+        Deprecations must follow the applicable compatibility and
+        versioning policies defined in the
+        [Governance Model](https://github.com/The-Vulcan-Framework/.github/blob/master/.github/GOVERNANCE.md).
+
+        > [!IMPORTANT]
+        > Deprecated functionality remains available until its scheduled
+        > removal. Actual removal must be tracked separately.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Deprecation Version"
+      description: Enter the version in which the deprecation will be introduced.
+      placeholder: "e.g. v1.2.0"
+    validations:
+      required: true
+
+  - type: input
+    id: removal-version
+    attributes:
+      label: "Planned Removal Version"
+      description: Enter the version in which removal is planned, if known.
+      placeholder: "e.g. v2.0.0 or TBD"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: deprecation-type
+    attributes:
+      label: "Deprecation Type"
+      description: Select what is being deprecated.
+      multiple: true
+      options:
+        - Crate
+        - Module
+        - Public API
+        - API Endpoint
+        - Function / Method
+        - Trait
+        - Struct
+        - Enum
+        - Enum Variant
+        - Struct Field
+        - Type Alias
+        - Constant
+        - Associated Item
+        - Macro
+        - Procedural Macro
+        - Cargo Feature
+        - Configuration Option
+        - Environment Variable
+        - CLI Command
+        - CLI Argument / Option
+        - Adapter
+        - Capability
+        - Internal Component
+        - Integration
+        - Platform Support
+        - Development Tool
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Affected Architectural Layers"
+      description: Select all architectural layers affected by this deprecation.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: dropdown
+    id: product-edition
+    attributes:
+      label: "Affected Product Editions"
+      description: Select the editions affected by this deprecation.
+      multiple: true
+      options:
+        - Standard
+        - Professional
+        - Enterprise
+        - Edition-independent
+    validations:
+      required: false
+
+  - type: input
+    id: affected-component
+    attributes:
+      label: "Deprecated Component"
+      description: Provide the exact name, identifier, or fully qualified path of the deprecated component.
+      placeholder: "e.g. vulcan_foundation::example::OldType"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: deprecation-reason
+    attributes:
+      label: "Deprecation Reason"
+      description: Select the primary reasons for deprecation.
+      multiple: true
+      options:
+        - Architectural Redesign
+        - API Redesign
+        - Improved Alternative
+        - Duplicate Functionality
+        - Obsolete Implementation
+        - Technical Debt
+        - Performance Limitations
+        - Memory Safety Concerns
+        - Security Concerns
+        - Dependency Replacement
+        - Compatibility Constraints
+        - Platform Support Changes
+        - Maintenance Complexity
+        - Standardization
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: visibility
+    attributes:
+      label: "Visibility"
+      description: Select the visibility of the deprecated functionality.
+      options:
+        - Public API
+        - Internal API
+        - Private Implementation
+        - User-facing Functionality
+        - Development Tooling
+        - Multiple Areas
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have searched existing issues for related deprecations.
+          required: true
+        - label: This issue introduces a deprecation without removing existing functionality.
+          required: true
+        - label: I have considered backward compatibility and migration requirements.
+          required: true
+        - label: I have reviewed the applicable deprecation and versioning policies.
+          required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Description"
+      description: Describe the functionality being deprecated and its current purpose.
+      placeholder: |
+        What is being deprecated?
+        Where is it currently used?
+        What responsibility does it currently have?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: "Reason for Deprecation"
+      description: Explain why the existing functionality should be deprecated.
+      placeholder: |
+        Current limitations:
+        - ...
+
+        Technical justification:
+        - ...
+
+        Expected long-term benefits:
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: replacement
+    attributes:
+      label: "Recommended Replacement"
+      description: Describe the recommended alternative or explain why no replacement is available.
+      placeholder: |
+        Deprecated functionality:
+        Recommended replacement:
+        Replacement availability:
+        Relevant documentation:
+    validations:
+      required: true
+
+  - type: textarea
+    id: migration
+    attributes:
+      label: "Migration Instructions"
+      description: Explain how existing users should migrate away from the deprecated functionality.
+      placeholder: |
+        1. Replace ...
+        2. Update ...
+        3. Verify ...
+
+        Additional migration considerations:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: before-example
+    attributes:
+      label: "Before Migration"
+      description: Provide an example using the deprecated Rust API.
+      placeholder: |
+        let value = OldType::new();
+      render: rust
+    validations:
+      required: false
+
+  - type: textarea
+    id: after-example
+    attributes:
+      label: "After Migration"
+      description: Provide an equivalent example using the recommended Rust API.
+      placeholder: |
+        let value = NewType::new();
+      render: rust
+    validations:
+      required: false
+
+  - type: textarea
+    id: deprecation-message
+    attributes:
+      label: "Deprecation Message"
+      description: Provide the proposed compiler warning, runtime warning, or documentation notice.
+      placeholder: |
+        Deprecated since 1.2.0.
+        Use NewType instead.
+        Scheduled for removal in 2.0.0.
+    validations:
+      required: false
+
+  - type: dropdown
+    id: notification-method
+    attributes:
+      label: "Deprecation Notification"
+      description: Select how users will be informed about the deprecation.
+      multiple: true
+      options:
+        - Rust deprecated attribute
+        - Compiler Warning
+        - Runtime Warning
+        - CLI Warning
+        - Configuration Warning
+        - Rustdoc
+        - README
+        - Changelog
+        - Release Notes
+        - Migration Guide
+        - GitHub Announcement
+        - Other
+    validations:
+      required: false
+
+  - type: textarea
+    id: timeline
+    attributes:
+      label: "Deprecation Timeline"
+      description: Describe the planned deprecation lifecycle and transition period.
+      placeholder: |
+        Deprecation introduced:
+        Replacement available:
+        Migration period:
+        Last supported version:
+        Planned removal version:
+        Additional grace period:
+    validations:
+      required: false
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Impact Analysis"
+      description: Describe the impact on existing users, applications, and downstream dependencies.
+      placeholder: |
+        Affected repositories:
+        - ...
+
+        Affected crates:
+        - ...
+
+        Affected public APIs:
+        - ...
+
+        Downstream dependencies:
+        - ...
+
+        User migration requirements:
+        - ...
+
+        Compatibility considerations:
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: "Backward Compatibility"
+      description: Explain how existing functionality will remain available during the deprecation period.
+      placeholder: |
+        Compatibility guarantees:
+        - ...
+
+        Transitional implementations:
+        - ...
+
+        Adapters or compatibility wrappers:
+        - ...
+
+        Known limitations:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance Criteria"
+      description: Define the conditions required to complete this deprecation.
+      placeholder: |
+        - [ ] Deprecated functionality remains operational.
+        - [ ] Deprecation notice added.
+        - [ ] Recommended replacement documented.
+        - [ ] Migration instructions provided.
+        - [ ] Existing tests continue to pass.
+        - [ ] Documentation updated.
+        - [ ] Changelog updated.
+        - [ ] Future removal tracked separately.
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "Related References"
+      description: Reference related RFCs, ADRs, issues, pull requests, or documentation.
+      placeholder: |
+        - Related RFC
+        - Architecture Decision Record
+        - Replacement implementation
+        - Planned removal issue
+        - Migration guide
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include additional technical notes, constraints, examples, or considerations.
+    validations:
+      required: false

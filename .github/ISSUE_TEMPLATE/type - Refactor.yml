@@ -1,0 +1,436 @@
+name: ♻️ Refactor
+description: Improve internal code structure, organization, readability, and maintainability while preserving existing functionality.
+type: Refactor
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to propose internal restructuring and
+        improvements to the existing implementation of
+        **The Vulcan Framework**.
+
+        Refactoring must preserve observable behavior, public API
+        compatibility, and established architectural boundaries.
+
+        Changes introducing new functionality, breaking changes,
+        or fundamental architectural decisions should follow
+        the corresponding issue and review processes.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version where the refactoring applies.
+      placeholder: "e.g. v1.2.0, develop, or commit SHA"
+    validations:
+      required: true
+
+  - type: input
+    id: affected-component
+    attributes:
+      label: "Affected Component"
+      description: Specify the affected crate, module, type, trait, or function.
+      placeholder: "e.g. vulcan-foundation or vulcan-runtime"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: refactor-area
+    attributes:
+      label: "Refactor Area"
+      description: Select all areas affected by the proposed refactoring.
+      multiple: true
+      options:
+        - Internal Architecture
+        - Crate Organization
+        - Module Structure
+        - File / Directory Structure
+        - Source Code Organization
+        - Code Readability
+        - Naming Conventions
+        - Code Duplication
+        - Responsibility Separation
+        - Dependency Structure
+        - Abstractions
+        - Design Patterns
+        - Internal API Structure
+        - Trait Design
+        - Trait Implementations
+        - Struct Organization
+        - Enum Organization
+        - Generic Types and Trait Bounds
+        - Ownership and Borrowing
+        - Lifetime Management
+        - Memory Management
+        - Error Handling
+        - Control Flow
+        - State Management
+        - Concurrency
+        - Asynchronous Code
+        - Macro Organization
+        - Unsafe Code Reduction
+        - Test Organization
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: refactor-scope
+    attributes:
+      label: "Refactoring Scope"
+      description: Select the scope of the proposed refactoring.
+      options:
+        - Single Function / Method
+        - Single Type
+        - Single Trait
+        - Single File
+        - Single Module
+        - Single Crate
+        - Single Repository
+        - Cargo Workspace
+        - Multiple Repositories
+        - Architectural Layer
+        - Framework-wide
+    validations:
+      required: true
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Affected Architectural Layers"
+      description: Select the architectural layers affected by this refactoring.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Infrastructure / Tooling
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: dropdown
+    id: product-edition
+    attributes:
+      label: "Affected Product Editions"
+      description: Select the editions affected by this refactoring.
+      multiple: true
+      options:
+        - Standard
+        - Professional
+        - Enterprise
+        - Edition-independent
+    validations:
+      required: false
+
+  - type: dropdown
+    id: refactor-reason
+    attributes:
+      label: "Refactoring Motivation"
+      description: Select the primary reasons for this refactoring.
+      multiple: true
+      options:
+        - Improve Readability
+        - Improve Maintainability
+        - Improve Testability
+        - Reduce Complexity
+        - Reduce Technical Debt
+        - Reduce Code Duplication
+        - Reduce Coupling
+        - Increase Cohesion
+        - Improve Modularity
+        - Improve Reusability
+        - Improve Type Safety
+        - Improve Memory Safety
+        - Simplify Ownership
+        - Simplify Abstractions
+        - Enforce Development Standards
+        - Enforce Architectural Boundaries
+        - Prepare for Future Development
+        - Other
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have searched existing refactoring issues and related discussions.
+          required: true
+        - label: The proposed refactoring preserves existing observable behavior.
+          required: true
+        - label: The proposed refactoring preserves public API compatibility.
+          required: true
+        - label: This refactoring does not introduce new functionality.
+          required: true
+        - label: I have considered the applicable Vulcan development and architectural standards.
+          required: false
+
+  - type: textarea
+    id: current-state
+    attributes:
+      label: "Current State"
+      description: Describe the current implementation, organization, or structure.
+      placeholder: |
+        How is the current implementation organized?
+        What responsibilities does it have?
+        What structural problems exist?
+        Which components are affected?
+    validations:
+      required: true
+
+  - type: textarea
+    id: refactor-goal
+    attributes:
+      label: "Refactoring Goal"
+      description: Describe the desired structural improvements.
+      placeholder: |
+        What should be simplified?
+        What responsibilities should be separated?
+        What structure should be achieved?
+        What behavior must remain unchanged?
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: "Reason for Refactoring"
+      description: Explain why this refactoring is necessary.
+      placeholder: |
+        Current maintenance difficulties:
+        Existing technical debt:
+        Unnecessary complexity:
+        Expected long-term benefits:
+    validations:
+      required: true
+
+  - type: textarea
+    id: current-structure
+    attributes:
+      label: "Current Structure"
+      description: Provide the existing module, file, or component organization.
+      placeholder: |
+        Describe the current structure or include
+        a relevant directory listing.
+    validations:
+      required: false
+
+  - type: textarea
+    id: proposed-structure
+    attributes:
+      label: "Proposed Structure"
+      description: Describe the intended organization after refactoring.
+      placeholder: |
+        Proposed modules:
+        Proposed file organization:
+        Component responsibilities:
+        Internal dependencies:
+    validations:
+      required: false
+
+  - type: textarea
+    id: approach
+    attributes:
+      label: "Refactoring Approach"
+      description: Explain how the refactoring should be implemented.
+      placeholder: |
+        1. Identify affected components.
+        2. Establish existing behavior through tests.
+        3. Restructure the implementation.
+        4. Verify behavioral equivalence.
+        5. Update relevant internal documentation.
+    validations:
+      required: false
+
+  - type: textarea
+    id: before-example
+    attributes:
+      label: "Before Refactoring"
+      description: Provide a relevant example of the current Rust implementation.
+      placeholder: |
+        // Current implementation
+      render: rust
+    validations:
+      required: false
+
+  - type: textarea
+    id: after-example
+    attributes:
+      label: "After Refactoring"
+      description: Provide an example of the proposed Rust implementation.
+      placeholder: |
+        // Proposed implementation
+      render: rust
+    validations:
+      required: false
+
+  - type: dropdown
+    id: rust-refactoring
+    attributes:
+      label: "Rust Refactoring Techniques"
+      description: Select the Rust-specific techniques being considered.
+      multiple: true
+      options:
+        - Extract Function
+        - Extract Module
+        - Extract Trait
+        - Extract Struct
+        - Extract Enum
+        - Introduce Newtype
+        - Replace Primitive with Domain Type
+        - Separate Trait Implementations
+        - Simplify Generic Constraints
+        - Simplify Lifetimes
+        - Improve Borrowing
+        - Remove Unnecessary Cloning
+        - Reduce Shared Mutable State
+        - Replace Global State
+        - Improve Pattern Matching
+        - Simplify Error Propagation
+        - Replace Unsafe Implementation
+        - Encapsulate Implementation Details
+        - Remove Redundant Abstractions
+        - Other
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: textarea
+    id: standards-alignment
+    attributes:
+      label: "Standards Alignment"
+      description: Identify the Vulcan standards relevant to this refactoring.
+      placeholder: |
+        Core Principles (CP):
+        Technology Standards (TS):
+        Architectural Standards (AS):
+        Source Organization Standards:
+        Relevant Architecture Decision Records:
+    validations:
+      required: false
+
+  - type: textarea
+    id: dependency-impact
+    attributes:
+      label: "Dependency Impact"
+      description: Describe changes to internal or external dependency relationships.
+      placeholder: |
+        Internal dependencies:
+        External dependencies:
+        Dependency direction:
+        Removed dependencies:
+        Circular dependency prevention:
+    validations:
+      required: false
+
+  - type: textarea
+    id: behavior-preservation
+    attributes:
+      label: "Behavior Preservation"
+      description: Explain which observable behaviors and guarantees must remain unchanged.
+      placeholder: |
+        Public API signatures:
+        Return values:
+        Error behavior:
+        Input validation:
+        Serialization formats:
+        Configuration behavior:
+        Thread safety guarantees:
+    validations:
+      required: false
+
+  - type: dropdown
+    id: risk-level
+    attributes:
+      label: "Risk Level"
+      description: Select the estimated regression risk associated with this refactoring.
+      options:
+        - None
+        - Low
+        - Medium
+        - High
+        - Critical
+        - Requires Assessment
+    validations:
+      required: false
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: "Risks and Trade-offs"
+      description: Describe potential regressions or unintended consequences.
+      placeholder: |
+        Behavioral regressions:
+        Performance impact:
+        Memory usage:
+        Ownership and lifetime implications:
+        Concurrency implications:
+        Increased complexity:
+        Mitigation strategy:
+    validations:
+      required: false
+
+  - type: textarea
+    id: validation
+    attributes:
+      label: "Validation Strategy"
+      description: Explain how behavioral equivalence and implementation correctness will be verified.
+      placeholder: |
+        Existing unit tests:
+        Characterization tests:
+        Integration tests:
+        Regression tests:
+        Documentation tests:
+        Public API compatibility checks:
+        Performance comparisons:
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance Criteria"
+      description: Define the conditions required for successful refactoring.
+      placeholder: |
+        - [ ] Existing observable behavior preserved.
+        - [ ] Public API compatibility preserved.
+        - [ ] Component responsibilities clearly defined.
+        - [ ] Architectural boundaries respected.
+        - [ ] Source organization standards followed.
+        - [ ] Unnecessary complexity reduced.
+        - [ ] No unintended dependencies introduced.
+        - [ ] Memory safety guarantees preserved.
+        - [ ] Existing tests passing.
+        - [ ] No unacceptable performance regressions.
+        - [ ] Relevant documentation updated.
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "Related References"
+      description: Include relevant architectural decisions, development standards, issues, or pull requests.
+      placeholder: |
+        - Related issue
+        - Architecture Decision Record
+        - Development standard
+        - Related implementation
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include diagrams, examples, comparisons, or additional technical information.
+    validations:
+      required: false

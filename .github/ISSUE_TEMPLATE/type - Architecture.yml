@@ -1,0 +1,501 @@
+name: 🧱 Architecture
+description: System design decisions, architectural boundaries, shared contracts, and structural rules across The Vulcan Framework ecosystem.
+type: Architecture
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        This issue type is intended for documenting finalized or
+        near-final architectural decisions within **The Vulcan Framework**.
+
+        For open architectural proposals and exploratory discussions,
+        use the [RFC Discussions](https://github.com/orgs/The-Vulcan-Framework/discussions/categories/rfc).
+
+        Architectural decisions must follow the
+        [Governance Model](https://github.com/The-Vulcan-Framework/.github/blob/master/.github/GOVERNANCE.md)
+        and applicable Vulcan development standards.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version relevant to this architectural decision, if applicable.
+      placeholder: "e.g. v1.2.0"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: architecture-type
+    attributes:
+      label: "Architecture Type"
+      description: Select the architectural areas involved in this decision.
+      multiple: true
+      options:
+        - System Architecture
+        - Component Architecture
+        - Architectural Boundaries
+        - Dependency Management
+        - Dependency Inversion
+        - Contracts and Abstractions
+        - Public API Design
+        - Domain Modeling
+        - Data Structures
+        - Data Flow
+        - Execution Model
+        - Runtime Architecture
+        - Ports and Adapters
+        - Error Handling
+        - Memory Management
+        - Concurrency and Parallelism
+        - State Management
+        - Security Architecture
+        - Platform Abstraction
+        - Extensibility
+        - Crate and Module Organization
+        - Infrastructure and Tooling
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Affected Architectural Layers"
+      description: Select all architectural layers affected by this decision.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Framework-wide
+        - Not Applicable
+    validations:
+      required: true
+
+  - type: dropdown
+    id: product-edition
+    attributes:
+      label: "Affected Product Editions"
+      description: Select the product editions affected by this decision.
+      multiple: true
+      options:
+        - Standard
+        - Professional
+        - Enterprise
+        - Edition-independent
+    validations:
+      required: false
+
+  - type: dropdown
+    id: decision-scope
+    attributes:
+      label: "Decision Scope"
+      description: Select the scope of this architectural decision.
+      options:
+        - Single Module
+        - Single Crate
+        - Single Repository
+        - Multiple Repositories
+        - Architectural Layer
+        - Framework-wide
+        - Organization-wide
+    validations:
+      required: true
+
+  - type: dropdown
+    id: decision-type
+    attributes:
+      label: "Decision Type"
+      description: Select how this decision affects the existing architecture.
+      options:
+        - New Architectural Decision
+        - Extension of Existing Architecture
+        - Modification of Existing Architecture
+        - Replacement of Existing Architecture
+        - Architectural Constraint
+        - Architectural Exception
+        - Architectural Deprecation
+        - Architectural Clarification
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I understand this issue documents a final or near-final architectural decision.
+          required: true
+        - label: I have reviewed existing architectural decisions, RFCs, ADRs, and related issues.
+          required: true
+        - label: I have reviewed the applicable Vulcan architectural and development standards.
+          required: true
+        - label: I have considered whether this decision requires a formal RFC or ADR.
+          required: true
+
+  - type: input
+    id: related-rfc
+    attributes:
+      label: "Related RFC"
+      description: Reference the associated Request for Comments, if applicable.
+      placeholder: "RFC identifier or discussion URL"
+    validations:
+      required: false
+
+  - type: input
+    id: related-adr
+    attributes:
+      label: "Related ADR"
+      description: Reference the associated Architecture Decision Record, if available.
+      placeholder: "ADR identifier or document URL"
+    validations:
+      required: false
+
+  - type: textarea
+    id: related-standards
+    attributes:
+      label: "Related Standards"
+      description: Reference relevant Vulcan principles, standards, and architectural rules.
+      placeholder: |
+        Core Principles (CP):
+        Technology Standards (TS):
+        Architectural Standards (AS):
+        Other applicable standards:
+    validations:
+      required: false
+
+  - type: textarea
+    id: context
+    attributes:
+      label: "Context"
+      description: Describe the system, component, or architectural area being designed.
+      placeholder: |
+        What is the current architecture?
+        What problem or limitation exists?
+        Why is an architectural decision necessary?
+        Which constraints influence the decision?
+    validations:
+      required: true
+
+  - type: textarea
+    id: decision
+    attributes:
+      label: "Architectural Decision"
+      description: Clearly describe the architecture, structure, contract, or system rule being defined.
+      placeholder: |
+        Describe the selected architectural approach.
+        Define the responsibilities of each component.
+        Explain how components interact.
+        Specify the architectural rules to be enforced.
+    validations:
+      required: true
+
+  - type: textarea
+    id: rationale
+    attributes:
+      label: "Rationale"
+      description: Explain why this architectural approach was selected.
+      placeholder: |
+        What are the primary reasons behind this decision?
+        How does it address the identified problem?
+        What long-term benefits does it provide?
+        What trade-offs were accepted?
+    validations:
+      required: true
+
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: "System Boundaries"
+      description: Define the responsibilities included in and excluded from this architecture.
+      placeholder: |
+        Included:
+        - ...
+
+        Excluded:
+        - ...
+
+        Component responsibilities:
+        - ...
+
+        Separation of concerns:
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: contracts
+    attributes:
+      label: "Contracts and Abstractions"
+      description: Describe the contracts, abstractions, and public interfaces introduced or affected.
+      placeholder: |
+        Traits:
+        - ...
+
+        Structs and enums:
+        - ...
+
+        Value objects and newtypes:
+        - ...
+
+        Error types:
+        - ...
+
+        Public APIs:
+        - ...
+
+        Ports and adapters:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependency Rules"
+      description: Define permitted dependencies, prohibited dependencies, and dependency direction.
+      placeholder: |
+        Allowed dependencies:
+        - ...
+
+        Prohibited dependencies:
+        - ...
+
+        Dependency direction:
+        - ...
+
+        Dependency inversion requirements:
+        - ...
+
+        Circular dependency prevention:
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: rust-considerations
+    attributes:
+      label: "Rust Design Considerations"
+      description: Describe Rust-specific architectural requirements and constraints.
+      placeholder: |
+        Ownership and borrowing:
+        - ...
+
+        Lifetimes:
+        - ...
+
+        Generics and trait bounds:
+        - ...
+
+        Static or dynamic dispatch:
+        - ...
+
+        Memory allocation:
+        - ...
+
+        Concurrency and thread safety:
+        - ...
+
+        Error handling:
+        - ...
+
+        Unsafe Rust requirements:
+        - ...
+
+        core / alloc / std requirements:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Rejected Alternatives"
+      description: Describe alternative approaches considered and explain why they were rejected.
+      placeholder: |
+        Alternative 1:
+        - Description
+        - Advantages
+        - Disadvantages
+        - Reason for rejection
+    validations:
+      required: false
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Impact Analysis"
+      description: Describe the consequences for existing components, repositories, and future development.
+      placeholder: |
+        Affected repositories and crates:
+        - ...
+
+        Architectural layers:
+        - ...
+
+        Public APIs:
+        - ...
+
+        Backward compatibility:
+        - ...
+
+        Performance and memory usage:
+        - ...
+
+        Security:
+        - ...
+
+        Maintainability:
+        - ...
+
+        Future extensions:
+        - ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: compatibility
+    attributes:
+      label: "Backward Compatibility"
+      description: Select the expected compatibility impact.
+      options:
+        - No Compatibility Impact
+        - Fully Backward Compatible
+        - Requires Deprecation
+        - Breaking Change
+        - Not Applicable
+        - Requires Further Assessment
+    validations:
+      required: true
+
+  - type: textarea
+    id: migration
+    attributes:
+      label: "Migration Strategy"
+      description: Describe how existing implementations will transition to the new architecture.
+      placeholder: |
+        Required migration steps:
+        - ...
+
+        Compatibility measures:
+        - ...
+
+        Deprecation strategy:
+        - ...
+
+        Transition period:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: implementation-guidelines
+    attributes:
+      label: "Implementation Guidelines"
+      description: Define high-level rules and constraints for developers implementing this architecture.
+      placeholder: |
+        Required implementation patterns:
+        - ...
+
+        Prohibited implementation patterns:
+        - ...
+
+        Component organization:
+        - ...
+
+        Validation and testing requirements:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance Criteria"
+      description: Define the conditions that must be satisfied for this architectural decision to be implemented correctly.
+      placeholder: |
+        - [ ] Component responsibilities are clearly separated.
+        - [ ] Dependency direction is respected.
+        - [ ] No circular dependencies are introduced.
+        - [ ] Architectural contracts are implemented.
+        - [ ] Required documentation is completed.
+    validations:
+      required: true
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: "Risks and Constraints"
+      description: Identify potential architectural risks, technical limitations, and mitigation strategies.
+      placeholder: |
+        Architectural lock-in:
+        - ...
+
+        Excessive coupling:
+        - ...
+
+        Over-abstraction:
+        - ...
+
+        Performance implications:
+        - ...
+
+        Long-term maintenance risks:
+        - ...
+
+        Mitigation strategies:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: architectural-exceptions
+    attributes:
+      label: "Architectural Exceptions"
+      description: Document any deviations from established Vulcan architectural standards.
+      placeholder: |
+        Affected architectural standard:
+        - ...
+
+        Technical justification:
+        - ...
+
+        Alternatives evaluated:
+        - ...
+
+        Long-term consequences:
+        - ...
+
+        Required approvals:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: follow-up
+    attributes:
+      label: "Follow-up Work"
+      description: Identify implementation, refactoring, documentation, or research tasks resulting from this decision.
+      placeholder: |
+        - [ ] Implementation tasks
+        - [ ] Refactoring tasks
+        - [ ] Documentation updates
+        - [ ] Architecture Decision Record
+        - [ ] Testing requirements
+        - [ ] Cross-repository changes
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include architecture diagrams, Mermaid diagrams, references, related issues, or supporting materials.
+    validations:
+      required: false

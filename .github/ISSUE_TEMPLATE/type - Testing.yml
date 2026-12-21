@@ -1,0 +1,502 @@
+name: 🧪 Testing
+description: Testing, quality assurance, validation, and test automation tasks across The Vulcan Framework ecosystem.
+type: Testing
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to plan, implement, execute, or improve
+        testing and quality assurance activities within
+        The Vulcan Framework.
+
+        Testing activities should follow the applicable
+        [Contributing Guidelines](https://github.com/The-Vulcan-Framework/.github/blob/master/.github/CONTRIBUTING.md)
+        and Vulcan development standards.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version, branch, or commit being tested.
+      placeholder: "e.g. v1.2.0, develop, or commit SHA"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: testing-type
+    attributes:
+      label: "Testing Type"
+      description: Select all applicable testing categories.
+      multiple: true
+      options:
+        - Unit Testing
+        - Integration Testing
+        - End-to-End Testing
+        - Functional Testing
+        - Regression Testing
+        - Documentation Testing (Rustdoc)
+        - Contract Testing
+        - API Testing
+        - Compatibility Testing
+        - Cross-Platform Testing
+        - Property-based Testing
+        - Snapshot Testing
+        - Fuzz Testing
+        - Boundary Testing
+        - Error Handling Testing
+        - Memory Safety Testing
+        - Concurrency Testing
+        - Asynchronous Testing
+        - Performance Testing
+        - Load Testing
+        - Stress Testing
+        - Reliability Testing
+        - Recovery Testing
+        - Security Testing
+        - Accessibility Testing
+        - Smoke Testing
+        - Acceptance Testing
+        - Manual Testing
+        - Test Automation
+        - Test Coverage
+        - CI/CD Validation
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: testing-activity
+    attributes:
+      label: "Testing Activity"
+      description: Select the activities required to complete this task.
+      multiple: true
+      options:
+        - Create New Tests
+        - Update Existing Tests
+        - Improve Test Coverage
+        - Execute Existing Tests
+        - Validate Bug Fix
+        - Validate New Feature
+        - Validate Release
+        - Validate Compatibility
+        - Investigate Test Failure
+        - Resolve Flaky Tests
+        - Improve Test Infrastructure
+        - Automate Manual Tests
+        - Review Test Quality
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: affected-component
+    attributes:
+      label: "Affected Component"
+      description: Specify the crate, module, type, function, or service being tested.
+      placeholder: "e.g. vulcan-foundation or vulcan-runtime"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Affected Architectural Layers"
+      description: Select the architectural layers involved in this testing activity.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Infrastructure / Tooling
+        - CI/CD
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: dropdown
+    id: product-edition
+    attributes:
+      label: "Product Editions"
+      description: Select the Vulcan editions being tested.
+      multiple: true
+      options:
+        - Standard
+        - Professional
+        - Enterprise
+        - Edition-independent
+    validations:
+      required: false
+
+  - type: input
+    id: related-issue
+    attributes:
+      label: "Related Issue / Pull Request"
+      description: Reference the issue, feature, bug fix, or pull request requiring validation.
+      placeholder: "#123 or organization/repository#123"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: testing-environment
+    attributes:
+      label: "Testing Environment"
+      description: Select the environments where testing will be performed.
+      multiple: true
+      options:
+        - Local
+        - Development
+        - Testing
+        - Staging
+        - Production-like
+        - CI/CD
+        - Container
+        - Virtual Machine
+        - Sandbox
+        - Other
+    validations:
+      required: false
+
+  - type: dropdown
+    id: operating-system
+    attributes:
+      label: "Target Operating Systems"
+      description: Select the operating systems included in the test matrix.
+      multiple: true
+      options:
+        - Windows
+        - Linux
+        - macOS
+        - FreeBSD
+        - Android
+        - iOS
+        - Other
+        - Platform-independent
+    validations:
+      required: false
+
+  - type: dropdown
+    id: architecture
+    attributes:
+      label: "Target Architectures"
+      description: Select the target architectures included in testing.
+      multiple: true
+      options:
+        - x86_64
+        - x86
+        - AArch64 (ARM64)
+        - ARM (32-bit)
+        - RISC-V
+        - WebAssembly
+        - Other
+        - Architecture-independent
+    validations:
+      required: false
+
+  - type: dropdown
+    id: rust-toolchain
+    attributes:
+      label: "Rust Toolchain"
+      description: Select the Rust toolchains included in testing.
+      multiple: true
+      options:
+        - Minimum Supported Rust Version (MSRV)
+        - Latest Stable
+        - Beta
+        - Nightly
+        - Custom
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: dropdown
+    id: build-profile
+    attributes:
+      label: "Build Profile"
+      description: Select the Cargo build profiles included in testing.
+      multiple: true
+      options:
+        - Development (dev)
+        - Release (release)
+        - Test (test)
+        - Benchmark (bench)
+        - Custom
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: dropdown
+    id: cargo-features
+    attributes:
+      label: "Cargo Feature Configuration"
+      description: Select the feature configurations that require validation.
+      multiple: true
+      options:
+        - Default Features
+        - No Default Features
+        - All Compatible Features
+        - Individual Features
+        - Specific Feature Combinations
+        - Minimal Feature Set
+        - no_std
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have reviewed existing tests and related testing tasks.
+          required: true
+        - label: I have identified the functionality or behavior requiring validation.
+          required: true
+        - label: I have considered relevant edge cases and failure conditions.
+          required: false
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Testing Scope"
+      description: Define the components, functionality, and boundaries of this testing activity.
+      placeholder: |
+        Included:
+        - ...
+
+        Excluded:
+        - ...
+
+        Affected components:
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: "Testing Objective"
+      description: Describe what should be verified or validated.
+      placeholder: |
+        What behavior must be verified?
+        What requirements must be satisfied?
+        What risks should be addressed?
+    validations:
+      required: true
+
+  - type: textarea
+    id: test-cases
+    attributes:
+      label: "Test Cases"
+      description: Define the test scenarios, input conditions, and expected outcomes.
+      placeholder: |
+        | ID | Scenario | Input | Expected Result |
+        |----|----------|-------|-----------------|
+        | TC-001 | Valid input | | |
+        | TC-002 | Invalid input | | |
+        | TC-003 | Boundary condition | | |
+        | TC-004 | Error condition | | |
+    validations:
+      required: true
+
+  - type: textarea
+    id: edge-cases
+    attributes:
+      label: "Edge Cases and Failure Conditions"
+      description: Identify special conditions and failure scenarios requiring validation.
+      placeholder: |
+        Empty input:
+        Invalid input:
+        Boundary values:
+        Integer overflow and underflow:
+        Large datasets:
+        Resource limitations:
+        Concurrent access:
+        Unexpected errors:
+        Recovery scenarios:
+    validations:
+      required: false
+
+  - type: textarea
+    id: setup
+    attributes:
+      label: "Test Setup and Prerequisites"
+      description: Describe the environment, configuration, and dependencies required for testing.
+      placeholder: |
+        Operating system:
+        Rust version:
+        Cargo version:
+        Compilation target:
+        Enabled Cargo features:
+        Required dependencies:
+        External services:
+        Configuration:
+    validations:
+      required: false
+
+  - type: textarea
+    id: test-data
+    attributes:
+      label: "Test Data and Fixtures"
+      description: Describe the test data, fixtures, mocks, or simulated dependencies required.
+      placeholder: |
+        Input datasets:
+        Expected output:
+        Test fixtures:
+        Mock implementations:
+        External service simulations:
+        Data cleanup requirements:
+    validations:
+      required: false
+
+  - type: textarea
+    id: execution
+    attributes:
+      label: "Test Execution Plan"
+      description: Describe the steps required to execute the tests.
+      placeholder: |
+        1. Prepare the test environment.
+        2. Configure required dependencies.
+        3. Execute test scenarios.
+        4. Collect results.
+        5. Verify expected behavior.
+        6. Clean up test resources.
+    validations:
+      required: false
+
+  - type: textarea
+    id: test-commands
+    attributes:
+      label: "Test Commands"
+      description: Provide the relevant Cargo commands or test execution scripts.
+      placeholder: |
+        cargo test --workspace
+        cargo test --workspace --doc
+        cargo test --workspace --release
+        cargo +1.85.0 test --workspace
+        cargo test --workspace --no-default-features
+        cargo test --workspace --all-features
+      render: shell
+    validations:
+      required: false
+
+  - type: dropdown
+    id: testing-tools
+    attributes:
+      label: "Testing Tools"
+      description: Select the tools or frameworks involved in this testing activity.
+      multiple: true
+      options:
+        - Cargo Test
+        - Rustdoc
+        - Cargo Nextest
+        - Cargo LLVM Cov
+        - Clippy
+        - Miri
+        - Criterion.rs
+        - Divan
+        - Proptest
+        - QuickCheck
+        - Loom
+        - Insta
+        - Cargo Fuzz
+        - Cargo Audit
+        - Cargo Deny
+        - GitHub Actions
+        - External Testing Tools
+        - Custom Testing Tools
+        - Other
+    validations:
+      required: false
+
+  - type: textarea
+    id: coverage
+    attributes:
+      label: "Test Coverage"
+      description: Describe existing coverage, missing test cases, and coverage objectives.
+      placeholder: |
+        Current coverage:
+        Target coverage:
+        Untested functionality:
+        Missing branches:
+        Critical execution paths:
+    validations:
+      required: false
+
+  - type: textarea
+    id: automation
+    attributes:
+      label: "Test Automation"
+      description: Describe automated testing requirements and CI/CD integration.
+      placeholder: |
+        Automated test suites:
+        GitHub Actions workflows:
+        Required CI checks:
+        Execution triggers:
+        Test matrix:
+        Reporting requirements:
+    validations:
+      required: false
+
+  - type: textarea
+    id: results
+    attributes:
+      label: "Test Results"
+      description: Record actual results and compare them with expected outcomes when available.
+      placeholder: |
+        | ID | Expected Result | Actual Result | Status |
+        |----|-----------------|---------------|--------|
+        | TC-001 | | | |
+        | TC-002 | | | |
+        | TC-003 | | | |
+
+        Total tests:
+        Passed:
+        Failed:
+        Ignored:
+        Blocked:
+    validations:
+      required: false
+
+  - type: textarea
+    id: defects
+    attributes:
+      label: "Identified Defects"
+      description: Reference defects, regressions, or unexpected behavior identified during testing.
+      placeholder: |
+        - Related bug report
+        - Related performance issue
+        - Related compatibility issue
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance Criteria"
+      description: Define the conditions required to complete this testing task.
+      placeholder: |
+        - [ ] Required test cases implemented or reviewed.
+        - [ ] Relevant test scenarios executed.
+        - [ ] Expected and actual results compared.
+        - [ ] Edge cases and failure conditions verified.
+        - [ ] Supported configurations validated.
+        - [ ] Identified defects documented.
+        - [ ] Test coverage objectives evaluated.
+        - [ ] Required CI checks completed.
+        - [ ] Test results documented.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include sanitized logs, screenshots, test reports, coverage reports, or relevant references.
+    validations:
+      required: false

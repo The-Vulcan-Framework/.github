@@ -1,0 +1,273 @@
+name: 🧪 Experiment
+description: Experimental implementations, prototypes, and proofs of concept within The Vulcan Framework ecosystem.
+type: Experiment
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to investigate technical feasibility,
+        validate assumptions, and evaluate experimental approaches.
+
+        Experimental implementations may be temporary and require
+        additional review before production adoption.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version associated with this experiment, if applicable.
+      placeholder: "e.g. v1.2.0"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: experiment-type
+    attributes:
+      label: "Experiment Type"
+      description: Select the nature of this experiment.
+      multiple: true
+      options:
+        - Proof of Concept (PoC)
+        - Prototype
+        - Feasibility Study
+        - Architecture Experiment
+        - Performance Experiment
+        - Memory Management Experiment
+        - Data Structure Evaluation
+        - Algorithm Evaluation
+        - Concurrency Experiment
+        - Asynchronous Execution Experiment
+        - Rust Language Feature Evaluation
+        - Library / Crate Evaluation
+        - Dependency Evaluation
+        - Tooling Evaluation
+        - Feature Prototype
+        - Integration Experiment
+        - Platform Compatibility
+        - Alternative Implementation
+        - UI / UX Experiment
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Affected Architectural Layers"
+      description: Select the architectural layers involved in this experiment.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: dropdown
+    id: experimental-technologies
+    attributes:
+      label: "Experimental Technologies"
+      description: Select any technologies or approaches being evaluated.
+      multiple: true
+      options:
+        - Stable Rust
+        - Beta Rust
+        - Nightly Rust
+        - Unstable Rust Features
+        - Unsafe Rust
+        - Procedural Macros
+        - Static Dispatch
+        - Dynamic Dispatch
+        - Async Runtime
+        - Parallel Execution
+        - Foreign Function Interface (FFI)
+        - WebAssembly
+        - no_std
+        - External Dependencies
+        - Custom Tooling
+        - Other
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have searched existing experiments and related research.
+          required: true
+        - label: I understand that this experimental work may not be production-ready.
+          required: true
+        - label: Experimental results require review before production adoption.
+          required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: "Goal"
+      description: Describe what this experiment aims to investigate or validate.
+      placeholder: |
+        What technical question should this experiment answer?
+        What problem is being investigated?
+        Why is this experiment necessary?
+    validations:
+      required: true
+
+  - type: textarea
+    id: hypothesis
+    attributes:
+      label: "Hypothesis"
+      description: Describe the assumption or expected outcome being evaluated.
+      placeholder: |
+        We expect that ...
+        This assumption is based on ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: approach
+    attributes:
+      label: "Experimental Approach"
+      description: Explain how the experiment will be implemented and evaluated.
+      placeholder: |
+        Experimental methodology:
+        - ...
+
+        Implementation strategy:
+        - ...
+
+        Baseline for comparison:
+        - ...
+
+        Test scenarios:
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: success-criteria
+    attributes:
+      label: "Success Criteria"
+      description: Define measurable or observable criteria for evaluating the hypothesis.
+      placeholder: |
+        - [ ] Criterion 1
+        - [ ] Criterion 2
+        - [ ] Criterion 3
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Experimental Environment"
+      description: Describe the environment required to reproduce the experiment.
+      placeholder: |
+        Operating system:
+        CPU architecture:
+        Available memory:
+        Rust toolchain:
+        Compilation target:
+        Build profile:
+        Cargo features:
+        Additional tools:
+    validations:
+      required: false
+
+  - type: textarea
+    id: isolation
+    attributes:
+      label: "Experimental Isolation"
+      description: Explain how experimental changes will remain isolated from stable functionality.
+      placeholder: |
+        Experimental branch or crate:
+        Temporary dependencies:
+        Feature flags:
+        Cleanup strategy:
+    validations:
+      required: false
+
+  - type: textarea
+    id: results
+    attributes:
+      label: "Results"
+      description: Record observations, measurements, benchmarks, or experimental outcomes when available.
+      placeholder: |
+        Expected results:
+        Actual results:
+        Baseline comparison:
+        Unexpected observations:
+        Measurement limitations:
+    validations:
+      required: false
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: "Risks and Limitations"
+      description: Describe known risks, constraints, or disadvantages.
+      placeholder: |
+        Technical limitations:
+        Performance implications:
+        Memory safety considerations:
+        Compatibility concerns:
+        Maintenance complexity:
+    validations:
+      required: false
+
+  - type: textarea
+    id: conclusion
+    attributes:
+      label: "Conclusion"
+      description: Summarize the findings and evaluate whether the hypothesis was supported.
+      placeholder: |
+        What was learned?
+        Was the hypothesis supported?
+        Is further investigation necessary?
+        Is production adoption recommended?
+    validations:
+      required: false
+
+  - type: dropdown
+    id: recommendation
+    attributes:
+      label: "Recommendation"
+      description: Select the recommended outcome once the experiment is complete.
+      options:
+        - Pending Evaluation
+        - Proceed with Implementation
+        - Continue Research
+        - Refine the Approach
+        - Evaluate Alternatives
+        - Retain as Reference
+        - Discontinue Experiment
+    validations:
+      required: false
+
+  - type: textarea
+    id: next-steps
+    attributes:
+      label: "Next Steps"
+      description: Identify the actions required after completing the experiment.
+      placeholder: |
+        - [ ] Document findings
+        - [ ] Submit an RFC
+        - [ ] Create a follow-up issue
+        - [ ] Prepare a production implementation
+        - [ ] Remove experimental code
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include code snippets, references, benchmarks, diagrams, or related discussions.
+    validations:
+      required: false

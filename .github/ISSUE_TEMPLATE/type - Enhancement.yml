@@ -1,0 +1,306 @@
+name: 💡 Enhancement
+description: Request improvements to existing features, APIs, components, or functionality within The Vulcan Framework ecosystem.
+type: Enhancement
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to propose improvements to existing
+        functionality within **The Vulcan Framework**.
+
+        For early-stage proposals, use our
+        [Suggestions](https://github.com/orgs/The-Vulcan-Framework/discussions/categories/suggestions)
+        or [Ideas](https://github.com/orgs/The-Vulcan-Framework/discussions/categories/ideas)
+        discussions.
+
+        Please review our
+        [Contributing Guidelines](https://github.com/The-Vulcan-Framework/.github/blob/master/.github/CONTRIBUTING.md)
+        before submitting.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version where the existing functionality is available.
+      placeholder: "e.g. v1.2.0, develop, or master"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: enhancement-type
+    attributes:
+      label: "Enhancement Type"
+      description: Select all applicable improvement categories.
+      multiple: true
+      options:
+        - Existing Functionality
+        - API Ergonomics
+        - Developer Experience
+        - User Experience
+        - Usability
+        - Performance
+        - Memory Efficiency
+        - Reliability
+        - Error Handling
+        - Type Safety
+        - Configuration
+        - Extensibility
+        - Compatibility
+        - Platform Support
+        - Integration
+        - Observability
+        - Logging and Diagnostics
+        - Testing and Validation
+        - Build and Compilation
+        - Development Tooling
+        - CLI Improvements
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: affected-component
+    attributes:
+      label: "Affected Component"
+      description: Specify the existing crate, module, API, or component to be improved.
+      placeholder: "e.g. vulcan-foundation, configuration, or routing"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Affected Architectural Layers"
+      description: Select the architectural layers affected by this enhancement.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Framework-wide
+        - Not Applicable
+        - Unknown
+    validations:
+      required: false
+
+  - type: dropdown
+    id: product-edition
+    attributes:
+      label: "Affected Product Editions"
+      description: Select the Vulcan editions affected by this enhancement.
+      multiple: true
+      options:
+        - Standard
+        - Professional
+        - Enterprise
+        - Edition-independent
+        - Unknown
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have searched existing issues and enhancement requests.
+          required: true
+        - label: I have reviewed the relevant documentation.
+          required: true
+        - label: This proposal improves existing functionality.
+          required: true
+        - label: I have considered existing alternatives and workarounds.
+          required: false
+
+  - type: textarea
+    id: current-behavior
+    attributes:
+      label: "Current Behavior"
+      description: Describe how the existing functionality currently works.
+      placeholder: |
+        What functionality currently exists?
+        How is it currently used?
+        What limitations or inconveniences have you encountered?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-improvement
+    attributes:
+      label: "Proposed Improvement"
+      description: Describe how the existing functionality should be improved.
+      placeholder: |
+        What should change?
+        How should the improved functionality behave?
+        Which existing capabilities should be preserved?
+    validations:
+      required: true
+
+  - type: textarea
+    id: use-case
+    attributes:
+      label: "Use Case / Motivation"
+      description: Explain why this enhancement is needed and what problem it solves.
+      placeholder: |
+        Describe a practical use case.
+        Explain the current limitations.
+        Describe how the proposed improvement would help.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-benefits
+    attributes:
+      label: "Expected Benefits"
+      description: Describe the benefits for users, developers, or maintainers.
+      placeholder: |
+        - Improved usability
+        - Reduced implementation complexity
+        - Improved reliability
+        - Better performance
+        - Improved maintainability
+    validations:
+      required: false
+
+  - type: textarea
+    id: current-example
+    attributes:
+      label: "Current Usage Example"
+      description: Provide an example demonstrating the existing Rust API or behavior.
+      placeholder: |
+        // Current implementation or usage
+    validations:
+      required: false
+
+  - type: textarea
+    id: proposed-example
+    attributes:
+      label: "Proposed Usage Example"
+      description: Provide an example demonstrating the proposed API or improved behavior.
+      placeholder: |
+        // Proposed implementation or usage
+    validations:
+      required: false
+
+  - type: dropdown
+    id: compatibility
+    attributes:
+      label: "Backward Compatibility"
+      description: Select the expected compatibility impact of this enhancement.
+      options:
+        - Fully Backward Compatible
+        - Requires Deprecation
+        - Potential Breaking Change
+        - Breaking Change
+        - Requires Further Assessment
+        - Unknown
+    validations:
+      required: false
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Impact Analysis"
+      description: Describe potential consequences for existing functionality and downstream components.
+      placeholder: |
+        Public API impact:
+        - ...
+
+        Architectural impact:
+        - ...
+
+        Performance and memory impact:
+        - ...
+
+        Security considerations:
+        - ...
+
+        Dependency impact:
+        - ...
+
+        Compatibility implications:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: implementation-ideas
+    attributes:
+      label: "Implementation Ideas"
+      description: Provide optional technical suggestions or possible implementation approaches.
+      placeholder: |
+        Suggested approach:
+        - ...
+
+        Affected crates or modules:
+        - ...
+
+        Rust-specific considerations:
+        - ...
+
+        Required dependencies:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives Considered"
+      description: Describe alternative approaches or existing workarounds.
+      placeholder: |
+        What alternatives have been considered?
+        What are their limitations?
+        Why is the proposed approach preferable?
+    validations:
+      required: false
+
+  - type: textarea
+    id: trade-offs
+    attributes:
+      label: "Potential Drawbacks and Trade-offs"
+      description: Describe any disadvantages, limitations, or additional complexity introduced by this enhancement.
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance Criteria"
+      description: Define the expected outcome and conditions for successful implementation.
+      placeholder: |
+        - [ ] Proposed behavior implemented.
+        - [ ] Existing functionality preserved where required.
+        - [ ] Relevant edge cases handled.
+        - [ ] Tests added or updated.
+        - [ ] Documentation updated.
+        - [ ] Usage examples provided.
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "Related References"
+      description: Include relevant issues, discussions, RFCs, ADRs, or external references.
+      placeholder: |
+        - Related issue
+        - Related discussion
+        - Relevant RFC or ADR
+        - Existing implementation in another project
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include screenshots, diagrams, benchmarks, examples, or other useful information.
+    validations:
+      required: false

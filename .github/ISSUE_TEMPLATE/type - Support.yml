@@ -1,0 +1,350 @@
+name: 🆘 Support
+description: Request technical assistance, troubleshooting, or guidance related to The Vulcan Framework ecosystem.
+type: Support
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for using **The Vulcan Framework**.
+
+        Before submitting a support request, please review our
+        [Documentation](https://the-vulcan-framework.github.io/)
+        and [Support Guidelines](https://github.com/The-Vulcan-Framework/.github/blob/master/.github/SUPPORT.md).
+
+        For general questions, use our
+        [Q&A Discussions](https://github.com/orgs/The-Vulcan-Framework/discussions/categories/q-a).
+
+        Professional and Enterprise customers should use the
+        designated commercial support channels where applicable.
+
+        > [!WARNING]
+        > Do not include credentials, access tokens, private keys,
+        > customer information, or confidential source code.
+        >
+        > Report suspected security vulnerabilities privately through
+        > our [Security Policy](https://github.com/The-Vulcan-Framework/.github/blob/master/.github/SECURITY.md).
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the Vulcan version relevant to this support request.
+      placeholder: "e.g. v1.2.0, develop, or commit SHA"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: support-area
+    attributes:
+      label: "Support Area"
+      description: Select all areas where assistance is required.
+      multiple: true
+      options:
+        - Getting Started
+        - Setup / Installation
+        - Project Initialization
+        - Configuration
+        - Usage / API
+        - Architecture / Design Guidance
+        - Rust Toolchain
+        - Cargo and Dependencies
+        - Cargo Features
+        - Compilation / Build
+        - Runtime Execution
+        - Debugging
+        - Error Handling
+        - Memory Management
+        - Concurrency
+        - Asynchronous Execution
+        - Adapter Integration
+        - Capability Integration
+        - External Integration
+        - Database Connectivity
+        - Testing
+        - Benchmarking
+        - Performance
+        - Platform Compatibility
+        - Migration / Upgrade
+        - Deployment
+        - CI/CD
+        - Development Tooling
+        - Documentation
+        - Best Practices
+        - Licensing Information
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: product-edition
+    attributes:
+      label: "Product Edition"
+      description: Select the Vulcan edition you are using.
+      options:
+        - Standard
+        - Professional
+        - Enterprise
+        - Edition-independent
+        - Unknown
+    validations:
+      required: false
+
+  - type: input
+    id: affected-component
+    attributes:
+      label: "Affected Component"
+      description: Specify the crate, module, API, or component for which assistance is required.
+      placeholder: "e.g. vulcan-foundation or vulcan-runtime"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Relevant Architectural Layers"
+      description: Select the architectural layers relevant to your request, if known.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Infrastructure / Tooling
+        - Not Applicable
+        - Unknown
+    validations:
+      required: false
+
+  - type: dropdown
+    id: application-type
+    attributes:
+      label: "Application Type"
+      description: Select the type of application or project you are developing.
+      multiple: true
+      options:
+        - HTTP Service
+        - REST API
+        - Web Application
+        - Command-Line Application (CLI)
+        - Terminal User Interface (TUI)
+        - Desktop Application
+        - Mobile Application
+        - Background Worker
+        - Microservice
+        - Library / Crate
+        - Development Tool
+        - Embedded Application
+        - Other
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: dropdown
+    id: operating-system
+    attributes:
+      label: "Operating System"
+      description: Select the operating systems relevant to your request.
+      multiple: true
+      options:
+        - Windows
+        - Linux
+        - macOS
+        - FreeBSD
+        - Android
+        - iOS
+        - Other
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: input
+    id: rust-version
+    attributes:
+      label: "Rust Version"
+      description: Provide the output of `rustc --version`, if applicable.
+      placeholder: "e.g. rustc 1.85.0"
+    validations:
+      required: false
+
+  - type: input
+    id: cargo-version
+    attributes:
+      label: "Cargo Version"
+      description: Provide the output of `cargo --version`, if applicable.
+      placeholder: "e.g. cargo 1.85.0"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: "Environment"
+      description: Select the environments relevant to your support request.
+      multiple: true
+      options:
+        - Local
+        - Development
+        - Testing
+        - Staging
+        - Production
+        - CI/CD
+        - Other
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have searched existing issues and discussions.
+          required: true
+        - label: I have reviewed the relevant documentation.
+          required: true
+        - label: I have reviewed the Support Guidelines.
+          required: true
+        - label: I have removed sensitive and confidential information.
+          required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: "Question / Support Request"
+      description: Clearly describe what you need assistance with.
+      placeholder: |
+        What are you trying to accomplish?
+        What difficulty are you experiencing?
+        Where do you need assistance?
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: "Background and Context"
+      description: Provide relevant background information about your project and implementation.
+      placeholder: |
+        Project description:
+        Current implementation:
+        Relevant components:
+        Existing constraints:
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-guidance
+    attributes:
+      label: "Expected Guidance"
+      description: Describe the assistance or outcome you are looking for.
+      placeholder: |
+        What would help you proceed?
+        Are you looking for an explanation, example,
+        configuration guidance, or troubleshooting assistance?
+    validations:
+      required: false
+
+  - type: textarea
+    id: attempts
+    attributes:
+      label: "What You Have Tried"
+      description: Describe the steps already taken to resolve the problem.
+      placeholder: |
+        1. Attempted ...
+        2. Changed ...
+        3. Verified ...
+
+        Results:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: code-example
+    attributes:
+      label: "Relevant Code Example"
+      description: Provide a minimal, sanitized Rust example illustrating your question.
+      placeholder: |
+        fn main() {
+            // Relevant example
+        }
+      render: rust
+    validations:
+      required: false
+
+  - type: textarea
+    id: configuration
+    attributes:
+      label: "Relevant Configuration"
+      description: Include relevant Cargo.toml or application configuration without sensitive information.
+      placeholder: |
+        [dependencies]
+
+        [features]
+      render: toml
+    validations:
+      required: false
+
+  - type: textarea
+    id: technical-environment
+    attributes:
+      label: "Additional Environment Details"
+      description: Provide any additional technical information relevant to your request.
+      placeholder: |
+        Operating system version:
+        CPU architecture:
+        Rust Edition:
+        Rust toolchain channel:
+        Compilation target:
+        Build profile:
+        Enabled Cargo features:
+        IDE / Development tools:
+        Deployment type:
+    validations:
+      required: false
+
+  - type: textarea
+    id: command
+    attributes:
+      label: "Build / Execution Command"
+      description: Provide the command used to build, test, or execute the application.
+      placeholder: |
+        cargo run --release
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Error Messages / Logs"
+      description: Include relevant sanitized compiler output, error messages, or diagnostic logs.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "Related References"
+      description: Include relevant documentation, discussions, examples, or related issues.
+      placeholder: |
+        - Documentation references
+        - Related discussions
+        - Related issues
+        - Example repositories
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Provide screenshots, diagrams, or other information that may help us assist you.
+    validations:
+      required: false

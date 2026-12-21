@@ -1,0 +1,553 @@
+name: ♨️ RFC
+description: Formal Request for Comments on significant architectural, technical, or organizational changes within The Vulcan Framework ecosystem.
+type: RFC
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        A Request for Comments (RFC) provides a formal process for
+        proposing, evaluating, and approving significant changes
+        within The Vulcan Framework ecosystem.
+
+        RFCs must follow the process defined in the
+        [Governance Model](https://github.com/The-Vulcan-Framework/.github/blob/master/.github/GOVERNANCE.md).
+
+        Community feedback and technical discussions should take
+        place in the associated
+        [RFC Discussion](https://github.com/orgs/The-Vulcan-Framework/discussions/categories/rfc).
+
+        > [!IMPORTANT]
+        > An RFC must receive the required approvals before
+        > implementation proceeds under the proposed design.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version relevant to this RFC, if applicable.
+      placeholder: "e.g. v1.2.0"
+    validations:
+      required: false
+
+  - type: input
+    id: authors
+    attributes:
+      label: "RFC Authors"
+      description: List the authors and co-authors of this RFC.
+      placeholder: "@username, @username"
+    validations:
+      required: true
+
+  - type: input
+    id: discussion
+    attributes:
+      label: "Related RFC Discussion"
+      description: Provide a link to the associated RFC discussion, if available.
+      placeholder: "https://github.com/orgs/The-Vulcan-Framework/discussions/..."
+    validations:
+      required: false
+
+  - type: input
+    id: proposal
+    attributes:
+      label: "Related Proposal"
+      description: Reference the original proposal or research issue, if applicable.
+      placeholder: "#123"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: rfc-type
+    attributes:
+      label: "RFC Type"
+      description: Select all categories relevant to this RFC.
+      multiple: true
+      options:
+        - Architecture
+        - Architectural Boundaries
+        - Core Principles
+        - Development Standards
+        - Technology Standards
+        - Public API Design
+        - Shared Contracts and Abstractions
+        - Runtime Architecture
+        - Execution Model
+        - Memory Management
+        - Concurrency and Async Architecture
+        - Capability Design
+        - Adapter Design
+        - Dependency Strategy
+        - Error Handling
+        - Configuration
+        - Platform Support
+        - Rust Toolchain
+        - Minimum Supported Rust Version (MSRV)
+        - Security Architecture
+        - Performance Strategy
+        - Breaking Changes
+        - Cross-Repository Changes
+        - Release Management
+        - Versioning Strategy
+        - Product Editions
+        - Licensing and Distribution
+        - Governance
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: rfc-scope
+    attributes:
+      label: "RFC Scope"
+      description: Select the scope of the proposed change.
+      options:
+        - Single Crate
+        - Single Repository
+        - Multiple Repositories
+        - Architectural Layer
+        - Multiple Architectural Layers
+        - Framework-wide
+        - Organization-wide
+    validations:
+      required: true
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Affected Architectural Layers"
+      description: Select the architectural layers affected by this RFC.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: dropdown
+    id: product-edition
+    attributes:
+      label: "Affected Product Editions"
+      description: Select the editions affected by the proposed change.
+      multiple: true
+      options:
+        - Standard
+        - Professional
+        - Enterprise
+        - Edition-independent
+        - To Be Determined
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have reviewed existing RFCs and related discussions.
+          required: true
+        - label: I have reviewed the applicable Vulcan governance and development standards.
+          required: true
+        - label: I have considered alternative approaches.
+          required: true
+        - label: I have evaluated potential compatibility and architectural implications.
+          required: true
+        - label: I understand that this RFC requires formal evaluation and approval.
+          required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: "Summary"
+      description: Provide a concise overview of the proposed change.
+      placeholder: |
+        What is being proposed?
+        What is the primary objective?
+        What outcome is expected?
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: "Motivation"
+      description: Explain why this change is necessary and how it benefits the Vulcan ecosystem.
+      placeholder: |
+        Why should this change be considered?
+        What value does it provide?
+        What are the long-term benefits?
+        What happens if no action is taken?
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem-statement
+    attributes:
+      label: "Problem Statement"
+      description: Describe the problem, limitation, or architectural challenge this RFC addresses.
+      placeholder: |
+        Current situation:
+        Existing limitations:
+        Technical constraints:
+        Problems to resolve:
+    validations:
+      required: true
+
+  - type: textarea
+    id: goals
+    attributes:
+      label: "Goals"
+      description: Define the objectives this RFC intends to achieve.
+      placeholder: |
+        - Goal 1
+        - Goal 2
+        - Goal 3
+    validations:
+      required: true
+
+  - type: textarea
+    id: non-goals
+    attributes:
+      label: "Non-Goals"
+      description: Define the functionality and responsibilities explicitly outside the scope of this RFC.
+      placeholder: |
+        - Non-goal 1
+        - Non-goal 2
+    validations:
+      required: false
+
+  - type: textarea
+    id: proposed-solution
+    attributes:
+      label: "Proposed Solution"
+      description: Describe the proposed technical, architectural, or organizational change in detail.
+      placeholder: |
+        Proposed approach:
+        Component responsibilities:
+        Expected behavior:
+        Interaction between components:
+        Design constraints:
+    validations:
+      required: true
+
+  - type: textarea
+    id: detailed-design
+    attributes:
+      label: "Detailed Design"
+      description: Describe the proposed design in sufficient detail for technical evaluation.
+      placeholder: |
+        Component structure:
+        Contracts and abstractions:
+        Data structures:
+        Execution flow:
+        Data flow:
+        Dependency direction:
+        Error handling:
+        Extension points:
+    validations:
+      required: false
+
+  - type: textarea
+    id: affected-components
+    attributes:
+      label: "Affected Components and Repositories"
+      description: Identify the components, crates, repositories, and teams affected by this RFC.
+      placeholder: |
+        | Repository | Component | Layer | Required Changes |
+        |------------|-----------|-------|------------------|
+        |            |           |       |                  |
+    validations:
+      required: true
+
+  - type: textarea
+    id: architectural-impact
+    attributes:
+      label: "Architectural Implications"
+      description: Explain how the proposal affects existing architectural principles and boundaries.
+      placeholder: |
+        Architectural layers:
+        Component responsibilities:
+        Dependency relationships:
+        Ports and adapters:
+        Separation of concerns:
+        Cross-repository implications:
+        Architectural exceptions:
+    validations:
+      required: true
+
+  - type: textarea
+    id: standards-alignment
+    attributes:
+      label: "Standards Alignment"
+      description: Explain how the RFC aligns with established Vulcan principles and standards.
+      placeholder: |
+        Core Principles (CP):
+        Technology Standards (TS):
+        Architectural Standards (AS):
+        Source Organization Standards:
+        Existing Architecture Decision Records:
+        Required exceptions:
+    validations:
+      required: false
+
+  - type: textarea
+    id: public-api
+    attributes:
+      label: "Public API Implications"
+      description: Describe new, modified, deprecated, or removed public APIs.
+      placeholder: |
+        New APIs:
+        Modified APIs:
+        Deprecated APIs:
+        Removed APIs:
+        Public contracts:
+    validations:
+      required: false
+
+  - type: textarea
+    id: api-example
+    attributes:
+      label: "Proposed API Example"
+      description: Provide example Rust code demonstrating the proposed API or usage.
+      placeholder: |
+        // Proposed Rust API
+      render: rust
+    validations:
+      required: false
+
+  - type: textarea
+    id: rust-considerations
+    attributes:
+      label: "Rust Design Considerations"
+      description: Describe Rust-specific requirements and implementation constraints.
+      placeholder: |
+        Ownership and borrowing:
+        Lifetime requirements:
+        Generics and trait bounds:
+        Static or dynamic dispatch:
+        Memory allocation:
+        Thread safety:
+        Asynchronous execution:
+        Unsafe Rust requirements:
+        core / alloc / std requirements:
+        MSRV implications:
+    validations:
+      required: false
+
+  - type: dropdown
+    id: compatibility
+    attributes:
+      label: "Backward Compatibility"
+      description: Select the expected compatibility impact.
+      options:
+        - No Compatibility Impact
+        - Fully Backward Compatible
+        - Requires Migration
+        - Requires Deprecation
+        - Potential Breaking Change
+        - Breaking Change
+        - Requires Further Assessment
+    validations:
+      required: true
+
+  - type: textarea
+    id: compatibility-details
+    attributes:
+      label: "Compatibility Considerations"
+      description: Explain how the proposal affects existing applications, integrations, and supported versions.
+      placeholder: |
+        Source compatibility:
+        Behavioral compatibility:
+        Configuration compatibility:
+        Dependency compatibility:
+        Platform compatibility:
+        Supported release branches:
+    validations:
+      required: false
+
+  - type: textarea
+    id: performance
+    attributes:
+      label: "Performance Considerations"
+      description: Describe expected performance characteristics, resource requirements, and potential regressions.
+      placeholder: |
+        Execution time:
+        Memory consumption:
+        Allocation overhead:
+        Concurrency:
+        Compilation time:
+        Binary size:
+        Benchmark requirements:
+    validations:
+      required: false
+
+  - type: textarea
+    id: security
+    attributes:
+      label: "Security Considerations"
+      description: Describe security implications and the safeguards required by the proposed design.
+      placeholder: |
+        Security boundaries:
+        Memory safety:
+        Data validation:
+        Access control:
+        Dependency risks:
+        Sensitive data handling:
+    validations:
+      required: false
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependency Implications"
+      description: Identify new dependencies, removed dependencies, and changes to existing dependency relationships.
+      placeholder: |
+        Internal crates:
+        External crates:
+        Optional dependencies:
+        Cargo features:
+        Licensing implications:
+        Dependency justification:
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives Considered"
+      description: Describe alternative approaches and explain why the proposed solution is preferred.
+      placeholder: |
+        Alternative 1:
+        - Description
+        - Advantages
+        - Disadvantages
+
+        Alternative 2:
+        - Description
+        - Advantages
+        - Disadvantages
+
+        Maintaining the current approach:
+        - Advantages
+        - Disadvantages
+    validations:
+      required: true
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: "Risks and Trade-offs"
+      description: Identify potential disadvantages, technical risks, and long-term consequences.
+      placeholder: |
+        Architectural complexity:
+        Technical debt:
+        Maintenance overhead:
+        Adoption challenges:
+        Compatibility risks:
+        Operational risks:
+        Mitigation strategies:
+    validations:
+      required: true
+
+  - type: textarea
+    id: migration
+    attributes:
+      label: "Migration Strategy"
+      description: Describe how existing implementations will transition to the proposed design.
+      placeholder: |
+        Migration steps:
+        Deprecation requirements:
+        Compatibility measures:
+        Transition period:
+        Rollback strategy:
+        User communication:
+    validations:
+      required: false
+
+  - type: textarea
+    id: implementation-plan
+    attributes:
+      label: "Implementation Plan"
+      description: Outline the proposed implementation phases, dependencies, and validation requirements.
+      placeholder: |
+        Phase 1:
+        - ...
+
+        Phase 2:
+        - ...
+
+        Phase 3:
+        - ...
+
+        Testing requirements:
+        Documentation requirements:
+        Release requirements:
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance Criteria"
+      description: Define the conditions required for successful implementation of this RFC.
+      placeholder: |
+        - [ ] Architectural requirements satisfied.
+        - [ ] Required contracts implemented.
+        - [ ] Compatibility requirements satisfied.
+        - [ ] Security considerations addressed.
+        - [ ] Performance requirements validated.
+        - [ ] Tests completed.
+        - [ ] Documentation updated.
+        - [ ] Required architectural records updated.
+    validations:
+      required: false
+
+  - type: textarea
+    id: unresolved-questions
+    attributes:
+      label: "Unresolved Questions"
+      description: Identify decisions or technical questions that require further discussion.
+      placeholder: |
+        - Question 1
+        - Question 2
+        - Question 3
+    validations:
+      required: false
+
+  - type: textarea
+    id: future-possibilities
+    attributes:
+      label: "Future Possibilities"
+      description: Describe potential future extensions enabled by this proposal.
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "References"
+      description: Include relevant discussions, RFCs, ADRs, specifications, research, or external implementations.
+      placeholder: |
+        - Related RFCs
+        - Architecture Decision Records
+        - Related proposals
+        - Research and experiments
+        - Technical specifications
+        - External references
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include diagrams, benchmarks, examples, or additional information relevant to the evaluation.
+    validations:
+      required: false

@@ -1,0 +1,464 @@
+name: 🔗 Integration
+description: Integrate external services, APIs, platforms, libraries, or internal components within The Vulcan Framework ecosystem.
+type: Integration
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to define integration requirements between
+        Vulcan components, external systems, services, and platforms.
+
+        Integrations must respect Vulcan architectural boundaries,
+        dependency rules, and separation of concerns.
+
+        > [!WARNING]
+        > Do not include API keys, access tokens, passwords,
+        > connection strings containing credentials, or confidential
+        > configuration information in public issues.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version to which this integration applies, if relevant.
+      placeholder: "e.g. v1.2.0"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: integration-type
+    attributes:
+      label: "Integration Type"
+      description: Select all applicable integration categories.
+      multiple: true
+      options:
+        - External API
+        - Third-Party Service
+        - Internal Crate Integration
+        - Internal Module Integration
+        - Cross-Repository Integration
+        - Database
+        - Cache System
+        - Messaging / Queue System
+        - Event Streaming
+        - Payment Gateway
+        - Authentication Provider
+        - Authorization Provider
+        - Cloud Service
+        - File Storage
+        - Email Service
+        - Notification Service
+        - Logging Service
+        - Monitoring and Observability
+        - Search Engine
+        - SDK / Library
+        - Native Library / FFI
+        - Operating System
+        - Hardware / Device
+        - External Runtime
+        - Development Tooling
+        - CI/CD
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: integration-direction
+    attributes:
+      label: "Integration Direction"
+      description: Select the direction of communication relative to Vulcan.
+      options:
+        - Inbound
+        - Outbound
+        - Bidirectional
+        - Internal
+        - To Be Determined
+    validations:
+      required: true
+
+  - type: dropdown
+    id: integration-pattern
+    attributes:
+      label: "Integration Pattern"
+      description: Select the expected integration patterns.
+      multiple: true
+      options:
+        - Request / Response
+        - Event-driven
+        - Publish / Subscribe
+        - Message Queue
+        - Webhook
+        - Polling
+        - Streaming
+        - Batch Processing
+        - File Exchange
+        - Direct Library Invocation
+        - Inter-process Communication (IPC)
+        - Foreign Function Interface (FFI)
+        - Other
+    validations:
+      required: false
+
+  - type: dropdown
+    id: communication-protocol
+    attributes:
+      label: "Communication Protocol"
+      description: Select the protocols or communication mechanisms involved.
+      multiple: true
+      options:
+        - HTTP / HTTPS
+        - REST over HTTP
+        - GraphQL
+        - gRPC
+        - WebSocket
+        - TCP
+        - UDP
+        - MQTT
+        - AMQP
+        - SMTP
+        - FTP / FTPS
+        - SFTP
+        - SOAP
+        - Database Protocol
+        - Unix Domain Sockets
+        - Named Pipes
+        - In-process
+        - Custom Protocol
+        - Other
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Affected Architectural Layers"
+      description: Select the architectural layers involved in this integration.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Infrastructure / Tooling
+        - Not Applicable
+        - Unknown
+    validations:
+      required: false
+
+  - type: dropdown
+    id: product-edition
+    attributes:
+      label: "Affected Product Editions"
+      description: Select the editions to which this integration applies.
+      multiple: true
+      options:
+        - Standard
+        - Professional
+        - Enterprise
+        - Edition-independent
+        - To Be Determined
+    validations:
+      required: false
+
+  - type: dropdown
+    id: execution-model
+    attributes:
+      label: "Execution Model"
+      description: Select the expected execution model.
+      options:
+        - Synchronous
+        - Asynchronous
+        - Both Synchronous and Asynchronous
+        - To Be Determined
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have searched existing integration requests and implementations.
+          required: true
+        - label: The primary objective of this issue is integration between systems or components.
+          required: true
+        - label: I have reviewed the relevant integration documentation.
+          required: false
+        - label: I have excluded credentials and sensitive configuration information.
+          required: true
+
+  - type: textarea
+    id: target-system
+    attributes:
+      label: "Target System"
+      description: Identify the external system, API, service, or internal component being integrated.
+      placeholder: |
+        System or service name:
+        Provider or maintainer:
+        API or protocol version:
+        Official documentation:
+        Supported platforms:
+    validations:
+      required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: "Integration Goal"
+      description: Describe the purpose and expected outcome of this integration.
+      placeholder: |
+        What should this integration achieve?
+        What functionality should become available?
+        Which users or components will benefit?
+    validations:
+      required: true
+
+  - type: textarea
+    id: approach
+    attributes:
+      label: "Integration Approach"
+      description: Describe the proposed implementation and interaction between components.
+      placeholder: |
+        Integration strategy:
+        Communication mechanism:
+        Component responsibilities:
+        Execution flow:
+        Configuration requirements:
+    validations:
+      required: true
+
+  - type: textarea
+    id: ports-adapters
+    attributes:
+      label: "Ports and Adapters"
+      description: Describe the integration contracts and their concrete implementations.
+      placeholder: |
+        Inbound ports:
+        Outbound ports:
+        Required Rust traits:
+        Adapter implementations:
+        Contract ownership:
+        Dependency direction:
+        Platform-specific responsibilities:
+    validations:
+      required: false
+
+  - type: textarea
+    id: data-flow
+    attributes:
+      label: "Data Flow"
+      description: Describe how data moves between Vulcan and the integrated system.
+      placeholder: |
+        Data source:
+        Data destination:
+        Input format:
+        Output format:
+        Data transformation:
+        Serialization and deserialization:
+        Validation requirements:
+    validations:
+      required: false
+
+  - type: dropdown
+    id: data-format
+    attributes:
+      label: "Data Format"
+      description: Select the data formats used by this integration.
+      multiple: true
+      options:
+        - JSON
+        - XML
+        - YAML
+        - TOML
+        - CSV
+        - Protocol Buffers
+        - MessagePack
+        - CBOR
+        - Plain Text
+        - Binary
+        - Native Rust Types
+        - Custom Format
+        - Other
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: dropdown
+    id: authentication
+    attributes:
+      label: "Authentication Method"
+      description: Select the authentication mechanisms required by the integration.
+      multiple: true
+      options:
+        - No Authentication
+        - API Key
+        - Basic Authentication
+        - Bearer Token
+        - OAuth 2.0
+        - OpenID Connect
+        - Client Certificate / mTLS
+        - SSH Key
+        - Service Account
+        - Managed Identity
+        - Custom Authentication
+        - To Be Determined
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: textarea
+    id: security
+    attributes:
+      label: "Security and Access Requirements"
+      description: Describe security requirements without including actual credentials or secrets.
+      placeholder: |
+        Authentication requirements:
+        Authorization requirements:
+        Required permissions:
+        Credential management:
+        Transport security:
+        Sensitive data handling:
+        Data protection requirements:
+    validations:
+      required: false
+
+  - type: textarea
+    id: configuration
+    attributes:
+      label: "Configuration Requirements"
+      description: Describe the configuration needed to enable and operate the integration.
+      placeholder: |
+        Configuration options:
+        Environment variable names:
+        Cargo features:
+        Default behavior:
+        Required external configuration:
+    validations:
+      required: false
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependencies"
+      description: Identify external services, SDKs, Rust crates, native libraries, or internal components required.
+      placeholder: |
+        Internal crates:
+        External crates:
+        Native libraries:
+        External services:
+        Version requirements:
+        Licensing considerations:
+        MSRV implications:
+    validations:
+      required: false
+
+  - type: textarea
+    id: error-handling
+    attributes:
+      label: "Error Handling and Resilience"
+      description: Describe how integration failures and unavailable external systems should be handled.
+      placeholder: |
+        Error mapping:
+        Connection failures:
+        Timeout handling:
+        Retry policy:
+        Rate limiting:
+        Idempotency:
+        Fallback behavior:
+        Recovery strategy:
+    validations:
+      required: false
+
+  - type: textarea
+    id: performance
+    attributes:
+      label: "Performance Requirements"
+      description: Describe expected performance characteristics and resource constraints.
+      placeholder: |
+        Expected request volume:
+        Latency requirements:
+        Throughput requirements:
+        Connection pooling:
+        Memory consumption:
+        Concurrency requirements:
+    validations:
+      required: false
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: "Risks and Constraints"
+      description: Identify technical, operational, licensing, or compatibility risks.
+      placeholder: |
+        External service availability:
+        API version compatibility:
+        Rate limits and quotas:
+        Vendor lock-in:
+        Platform limitations:
+        Operational costs:
+        Security considerations:
+    validations:
+      required: false
+
+  - type: textarea
+    id: testing
+    attributes:
+      label: "Testing Strategy"
+      description: Describe how the integration will be tested and validated.
+      placeholder: |
+        Unit tests:
+        Integration tests:
+        Contract tests:
+        Mock implementations:
+        Sandbox or staging environment:
+        Failure scenarios:
+        Compatibility tests:
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance Criteria"
+      description: Define the conditions required for successful integration.
+      placeholder: |
+        - [ ] Required integration contracts implemented.
+        - [ ] Communication with the target system verified.
+        - [ ] Input and output validation implemented.
+        - [ ] Authentication and authorization verified.
+        - [ ] Failure scenarios handled.
+        - [ ] Architectural boundaries preserved.
+        - [ ] Integration tests passing.
+        - [ ] Configuration documented.
+        - [ ] Usage examples provided.
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "Related References"
+      description: Include relevant API documentation, specifications, RFCs, ADRs, or related issues.
+      placeholder: |
+        - Official API documentation
+        - Protocol specification
+        - SDK documentation
+        - Related architecture decision
+        - Related issues
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include diagrams, sanitized configuration examples, or other relevant technical information.
+    validations:
+      required: false

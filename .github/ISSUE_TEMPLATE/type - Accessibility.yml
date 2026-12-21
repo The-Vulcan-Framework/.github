@@ -1,0 +1,257 @@
+name: ♿ Accessibility
+description: Report accessibility barriers affecting Vulcan applications, interfaces, documentation, or development tools.
+type: Accessibility
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve accessibility across
+        **The Vulcan Framework** ecosystem.
+
+        Please provide as much relevant information as possible
+        to help us understand, reproduce, and resolve the issue.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version where the accessibility issue is observed.
+      placeholder: "e.g. v1.2.0, master, or N/A"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: affected-component
+    attributes:
+      label: "Affected Component"
+      description: Select the component or interface affected.
+      multiple: true
+      options:
+        - Web Application
+        - Desktop Application
+        - Command-Line Interface (CLI)
+        - Terminal User Interface (TUI)
+        - Mobile Application
+        - User Interface Components
+        - Documentation
+        - API Documentation (Rustdoc)
+        - Official Website
+        - Development Tools
+        - Examples / Templates
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: accessibility-area
+    attributes:
+      label: "Accessibility Area"
+      description: Select all applicable accessibility areas.
+      multiple: true
+      options:
+        - Keyboard Navigation
+        - Screen Reader Support
+        - Color Contrast
+        - Color Dependence
+        - Focus Management
+        - ARIA / Semantic HTML
+        - Forms and Inputs
+        - Text Alternatives
+        - Typography and Readability
+        - Responsive Layout
+        - Zoom and Text Scaling
+        - High Contrast Mode
+        - Dark / Light Mode
+        - Reduced Motion
+        - Animations and Transitions
+        - Media (Audio / Video)
+        - Captions and Transcripts
+        - Error Messages and Notifications
+        - Terminal Output and Formatting
+        - Touch and Pointer Interaction
+        - Cognitive Accessibility
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: wcag-level
+    attributes:
+      label: "WCAG Level"
+      description: Select the applicable WCAG conformance level, if known.
+      options:
+        - Not Assessed
+        - A
+        - AA
+        - AAA
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: input
+    id: wcag-criterion
+    attributes:
+      label: "WCAG Success Criterion"
+      description: Provide the relevant WCAG success criterion, if known.
+      placeholder: "e.g. WCAG 2.2 – 1.4.3 Contrast (Minimum)"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: operating-system
+    attributes:
+      label: "Operating System"
+      description: Select the operating systems where the issue occurs.
+      multiple: true
+      options:
+        - Windows
+        - Linux
+        - macOS
+        - FreeBSD
+        - Android
+        - iOS
+        - Other
+        - Unknown
+    validations:
+      required: false
+
+  - type: input
+    id: environment
+    attributes:
+      label: "Environment"
+      description: Provide relevant browser, terminal, desktop environment, or application details.
+      placeholder: "e.g. Windows 11, Firefox, Windows Terminal, 150% scaling"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: assistive-technology
+    attributes:
+      label: "Assistive Technology"
+      description: Select any assistive technologies used when encountering the issue.
+      multiple: true
+      options:
+        - NVDA
+        - JAWS
+        - VoiceOver
+        - TalkBack
+        - Narrator
+        - Orca
+        - Screen Magnifier
+        - Speech Recognition
+        - Switch Control
+        - Braille Display
+        - Keyboard Only
+        - Other
+        - None
+    validations:
+      required: false
+
+  - type: input
+    id: assistive-technology-version
+    attributes:
+      label: "Assistive Technology Version"
+      description: Provide the name and version of the assistive technology, if applicable.
+      placeholder: "e.g. NVDA 2025.1"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: impact-level
+    attributes:
+      label: "Impact Level"
+      description: Select how severely this issue affects accessibility.
+      options:
+        - Low - Minor inconvenience
+        - Medium - Reduced usability
+        - High - Significant difficulty completing a task
+        - Critical - Unable to access or complete a task
+        - Unknown
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have searched existing issues for similar accessibility reports.
+          required: true
+        - label: This report concerns an accessibility barrier.
+          required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem Description"
+      description: Describe the accessibility issue and where it occurs.
+      placeholder: |
+        Describe the affected interface, component, or functionality.
+        Explain what prevents or limits accessible usage.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: "Expected Accessibility Behavior"
+      description: Describe how the affected functionality should behave.
+      placeholder: |
+        Explain how users should be able to interact with
+        or access the affected functionality.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to Reproduce"
+      description: Provide the steps required to reproduce the issue, if applicable.
+      placeholder: |
+        1. Open ...
+        2. Navigate to ...
+        3. Perform ...
+        4. Observe ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: "User Impact"
+      description: Describe who is affected and how the issue impacts their ability to use the system.
+      placeholder: |
+        Which users or interaction methods are affected?
+        Which tasks become difficult or impossible to complete?
+    validations:
+      required: true
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: "Available Workaround"
+      description: Describe any temporary workaround, if available.
+    validations:
+      required: false
+
+  - type: textarea
+    id: suggestions
+    attributes:
+      label: "Suggestions / Fix Ideas"
+      description: Provide any proposed improvements or potential solutions.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include screenshots, recordings, accessibility reports, audit results, or relevant references.
+      placeholder: |
+        Remove personal information and sensitive data
+        before attaching any supporting materials.
+    validations:
+      required: false

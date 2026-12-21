@@ -1,0 +1,285 @@
+name: 📑 Documentation
+description: Report missing, incorrect, outdated, or unclear documentation across The Vulcan Framework ecosystem.
+type: Documentation
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve **The Vulcan Framework** documentation.
+
+        Use this template to report documentation issues, suggest
+        improvements, or request additional guides and examples.
+
+        Please review our [official documentation](https://the-vulcan-framework.github.io/)
+        and existing issues before submitting.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version associated with the documentation issue, if applicable.
+      placeholder: "e.g. v1.2.0, master, or develop"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: documentation-type
+    attributes:
+      label: "Documentation Issue Type"
+      description: Select the type of documentation issue.
+      multiple: true
+      options:
+        - Missing Documentation
+        - Incorrect Information
+        - Outdated Information
+        - Unclear Explanation
+        - Incomplete Documentation
+        - Incorrect Code Example
+        - Missing Code Example
+        - Broken Link
+        - Formatting Issue
+        - Typographical Error
+        - Grammar / Spelling
+        - Inconsistent Terminology
+        - Incorrect Diagram
+        - Navigation Issue
+        - Accessibility Issue
+        - Documentation Improvement
+        - New Documentation Request
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: documentation-area
+    attributes:
+      label: "Documentation Area"
+      description: Select all affected documentation areas.
+      multiple: true
+      options:
+        - README
+        - Getting Started
+        - Installation Guide
+        - Configuration Guide
+        - User Guide
+        - Developer Guide
+        - API Reference
+        - Rustdoc
+        - Inline Documentation
+        - Code Examples
+        - Tutorials
+        - Architecture Documentation
+        - Architecture Decision Records (ADR)
+        - Requests for Comments (RFC)
+        - Development Standards
+        - Migration Guide
+        - Upgrade Guide
+        - Troubleshooting
+        - Security Documentation
+        - Performance Documentation
+        - Testing Documentation
+        - CLI Documentation
+        - Changelog
+        - Release Notes
+        - Supported Versions
+        - Licensing Documentation
+        - Governance Documentation
+        - Contribution Guidelines
+        - Community Documentation
+        - Official Website
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: documentation-location
+    attributes:
+      label: "Documentation Location"
+      description: Provide the URL, file path, module path, or section where the issue occurs.
+      placeholder: "e.g. README.md, docs/architecture.md, or vulcan_foundation::example"
+    validations:
+      required: false
+
+  - type: input
+    id: affected-component
+    attributes:
+      label: "Affected Component"
+      description: Specify the affected crate, module, component, or public API.
+      placeholder: "e.g. vulcan-foundation or vulcan-runtime"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Affected Architectural Layers"
+      description: Select the architectural layers relevant to this documentation.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Framework-wide
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: dropdown
+    id: product-edition
+    attributes:
+      label: "Affected Product Editions"
+      description: Select the editions to which this documentation applies.
+      multiple: true
+      options:
+        - Standard
+        - Professional
+        - Enterprise
+        - Edition-independent
+    validations:
+      required: false
+
+  - type: dropdown
+    id: target-audience
+    attributes:
+      label: "Target Audience"
+      description: Select the intended audience for this documentation.
+      multiple: true
+      options:
+        - Beginners
+        - Application Developers
+        - Framework Developers
+        - Library Authors
+        - Contributors
+        - Maintainers
+        - System Administrators
+        - DevOps Engineers
+        - End Users
+        - All Users
+        - Other
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have searched existing documentation issues.
+          required: true
+        - label: I have reviewed the relevant existing documentation.
+          required: true
+        - label: I have checked whether the issue exists in the latest applicable documentation.
+          required: false
+
+  - type: textarea
+    id: issue-description
+    attributes:
+      label: "Issue Description"
+      description: Describe what is incorrect, missing, outdated, or unclear in the documentation.
+      placeholder: |
+        What information is affected?
+        What makes the current documentation difficult to understand?
+        How does this issue affect users or developers?
+    validations:
+      required: true
+
+  - type: textarea
+    id: current-content
+    attributes:
+      label: "Current Documentation"
+      description: Include the relevant excerpt from the existing documentation, if applicable.
+      placeholder: |
+        Paste the affected documentation section here.
+    validations:
+      required: false
+
+  - type: textarea
+    id: suggested-change
+    attributes:
+      label: "Suggested Improvement"
+      description: Explain how the documentation should be improved, corrected, or extended.
+      placeholder: |
+        What information should be added?
+        What information should be corrected or removed?
+        How could the explanation be made clearer?
+    validations:
+      required: false
+
+  - type: textarea
+    id: code-example
+    attributes:
+      label: "Code Example"
+      description: Provide a relevant Rust code example demonstrating the issue or suggested improvement.
+      placeholder: |
+        fn main() {
+            // Example usage
+        }
+      render: rust
+    validations:
+      required: false
+
+  - type: textarea
+    id: compiler-output
+    attributes:
+      label: "Compiler Output"
+      description: Include relevant compiler errors or warnings if a documentation example fails to compile.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Environment"
+      description: Provide relevant environment details if the issue involves code examples or platform-specific instructions.
+      placeholder: |
+        Operating system:
+        Rust version:
+        Cargo version:
+        Vulcan version:
+        Enabled Cargo features:
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance Criteria"
+      description: Describe the expected outcome of the documentation update.
+      placeholder: |
+        - [ ] Information is accurate and up to date.
+        - [ ] Explanations are clear and consistent.
+        - [ ] Relevant examples are included.
+        - [ ] Code examples compile successfully.
+        - [ ] Documentation tests pass.
+        - [ ] Links and cross-references are valid.
+        - [ ] Vulcan terminology is consistent.
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "References"
+      description: Include related documentation, specifications, issues, pull requests, or architectural decisions.
+      placeholder: |
+        - Related documentation
+        - API reference
+        - Related issue
+        - Related RFC or ADR
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include screenshots, diagrams, visual examples, or other information that may help improve the documentation.
+    validations:
+      required: false

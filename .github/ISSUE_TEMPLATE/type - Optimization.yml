@@ -1,0 +1,454 @@
+name: ⚡ Optimization
+description: Improve execution performance, resource utilization, compilation efficiency, or operational efficiency within The Vulcan Framework ecosystem.
+type: Optimization
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to propose optimizations that improve
+        performance, resource utilization, or operational efficiency
+        within The Vulcan Framework.
+
+        Where possible, provide measurable evidence, benchmark results,
+        or profiling data to support the proposed optimization.
+
+        Optimizations should preserve correctness, memory safety,
+        maintainability, and architectural boundaries.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version where the optimization applies.
+      placeholder: "e.g. v1.2.0, develop, or commit SHA"
+    validations:
+      required: true
+
+  - type: input
+    id: affected-component
+    attributes:
+      label: "Affected Component"
+      description: Specify the crate, module, function, service, or process being optimized.
+      placeholder: "e.g. vulcan-foundation or vulcan-runtime"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: optimization-area
+    attributes:
+      label: "Optimization Area"
+      description: Select all areas targeted by this optimization.
+      multiple: true
+      options:
+        - Code Execution
+        - Algorithm Efficiency
+        - Data Structures
+        - Memory Usage
+        - Memory Allocations
+        - Memory Layout
+        - CPU Usage
+        - Cache Efficiency
+        - Latency
+        - Throughput
+        - Startup Time
+        - Concurrency
+        - Parallelism
+        - Asynchronous Execution
+        - Synchronization
+        - Database Queries
+        - Network Operations
+        - API Calls
+        - File and I/O Operations
+        - Serialization / Deserialization
+        - Resource Management
+        - Binary Size
+        - Compilation Time
+        - Dependency Reduction
+        - Build Process
+        - CI/CD Performance
+        - Architecture / Design
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Affected Architectural Layers"
+      description: Select the architectural layers affected by this optimization.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Infrastructure / Tooling
+        - Not Applicable
+        - Unknown
+    validations:
+      required: false
+
+  - type: dropdown
+    id: product-edition
+    attributes:
+      label: "Affected Product Editions"
+      description: Select the editions affected by this optimization.
+      multiple: true
+      options:
+        - Standard
+        - Professional
+        - Enterprise
+        - Edition-independent
+        - Unknown
+    validations:
+      required: false
+
+  - type: dropdown
+    id: optimization-scope
+    attributes:
+      label: "Optimization Scope"
+      description: Select the scope of the proposed optimization.
+      options:
+        - Single Function / Method
+        - Single Type
+        - Single Module
+        - Single Crate
+        - Single Repository
+        - Multiple Repositories
+        - Architectural Layer
+        - Framework-wide
+        - Infrastructure
+        - Unknown
+    validations:
+      required: false
+
+  - type: dropdown
+    id: evidence-type
+    attributes:
+      label: "Supporting Evidence"
+      description: Select the available evidence supporting this optimization.
+      multiple: true
+      options:
+        - Benchmark Results
+        - CPU Profiling
+        - Memory Profiling
+        - Allocation Tracking
+        - Flame Graph
+        - Execution Tracing
+        - Production Metrics
+        - Load Testing
+        - Compilation Measurements
+        - Complexity Analysis
+        - Code Review
+        - Manual Observation
+        - Theoretical Improvement
+        - No Measurements Available
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have searched existing optimization issues and discussions.
+          required: true
+        - label: I have identified an existing or potential inefficiency.
+          required: true
+        - label: I have considered the potential trade-offs of this optimization.
+          required: false
+        - label: I have collected relevant performance measurements.
+          required: false
+
+  - type: textarea
+    id: current-state
+    attributes:
+      label: "Current State"
+      description: Describe the existing implementation, behavior, or resource utilization.
+      placeholder: |
+        How does the current implementation work?
+        Under what conditions is it used?
+        What performance characteristics have been observed?
+    validations:
+      required: true
+
+  - type: textarea
+    id: bottleneck
+    attributes:
+      label: "Bottleneck / Inefficiency"
+      description: Describe the identified or suspected performance bottleneck.
+      placeholder: |
+        What operation is inefficient?
+        Under which workloads does the problem occur?
+        How frequently does it occur?
+        What resources are affected?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-optimization
+    attributes:
+      label: "Proposed Optimization"
+      description: Describe the proposed optimization and how it addresses the identified inefficiency.
+      placeholder: |
+        Proposed approach:
+        - ...
+
+        Implementation changes:
+        - ...
+
+        Expected mechanism of improvement:
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-impact
+    attributes:
+      label: "Expected Impact"
+      description: Describe the expected performance or resource utilization improvements.
+      placeholder: |
+        Expected execution time reduction:
+        Expected memory reduction:
+        Expected allocation reduction:
+        Expected throughput improvement:
+        Other measurable benefits:
+    validations:
+      required: true
+
+  - type: textarea
+    id: performance-targets
+    attributes:
+      label: "Performance Targets"
+      description: Provide baseline measurements and expected targets where available. Include measurement units.
+      placeholder: |
+        | Metric | Baseline | Target | Expected Change |
+        |--------|----------|--------|-----------------|
+        | Execution time | | | |
+        | Latency | | | |
+        | Throughput | | | |
+        | Memory usage | | | |
+        | Memory allocations | | | |
+        | CPU usage | | | |
+        | Binary size | | | |
+        | Compilation time | | | |
+    validations:
+      required: false
+
+  - type: textarea
+    id: complexity-analysis
+    attributes:
+      label: "Complexity Analysis"
+      description: Describe the current and proposed algorithmic complexity, if applicable.
+      placeholder: |
+        Current time complexity:
+        Proposed time complexity:
+
+        Current space complexity:
+        Proposed space complexity:
+
+        Best-case behavior:
+        Average-case behavior:
+        Worst-case behavior:
+    validations:
+      required: false
+
+  - type: textarea
+    id: benchmark-environment
+    attributes:
+      label: "Benchmark Environment"
+      description: Describe the environment used for performance measurements.
+      placeholder: |
+        Operating system:
+        CPU model:
+        CPU architecture:
+        Available memory:
+        Rust toolchain version:
+        Compilation target:
+        Build profile:
+        Compiler flags:
+        Enabled Cargo features:
+        Baseline commit:
+    validations:
+      required: false
+
+  - type: textarea
+    id: benchmark-methodology
+    attributes:
+      label: "Benchmark Methodology"
+      description: Explain how current performance was measured and how results can be reproduced.
+      placeholder: |
+        Benchmark tool:
+        Benchmark command:
+        Input data:
+        Workload characteristics:
+        Dataset size:
+        Warm-up duration:
+        Number of samples:
+        Number of iterations:
+        Measurement variance:
+    validations:
+      required: false
+
+  - type: textarea
+    id: benchmark-results
+    attributes:
+      label: "Benchmark Results"
+      description: Include existing benchmark output, profiling results, or performance measurements.
+      render: text
+    validations:
+      required: false
+
+  - type: dropdown
+    id: rust-optimization
+    attributes:
+      label: "Rust Optimization Techniques"
+      description: Select the Rust-specific optimization techniques being considered.
+      multiple: true
+      options:
+        - Ownership Optimization
+        - Borrowing Optimization
+        - Clone Reduction
+        - Allocation Reduction
+        - Buffer Reuse
+        - Capacity Preallocation
+        - Stack Allocation
+        - Data Layout Optimization
+        - Iterator Optimization
+        - Algorithm Replacement
+        - Data Structure Replacement
+        - Static Dispatch
+        - Dynamic Dispatch Reduction
+        - Monomorphization Optimization
+        - Inlining
+        - Compile-time Evaluation
+        - Zero-copy Processing
+        - SIMD
+        - Concurrency Optimization
+        - Lock Contention Reduction
+        - Lazy Initialization
+        - Caching
+        - Cargo Feature Optimization
+        - Link-time Optimization (LTO)
+        - Other
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: dropdown
+    id: unsafe-rust
+    attributes:
+      label: "Unsafe Rust Requirements"
+      description: Indicate whether the proposed optimization involves unsafe Rust.
+      options:
+        - No Unsafe Rust Required
+        - Existing Unsafe Code Modified
+        - New Unsafe Code Proposed
+        - Unsafe Code Removed
+        - Requires Further Assessment
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: textarea
+    id: safety-considerations
+    attributes:
+      label: "Safety Considerations"
+      description: Describe memory safety, ownership, and concurrency implications.
+      placeholder: |
+        Memory safety:
+        Ownership and borrowing:
+        Lifetime requirements:
+        Thread safety:
+        Safety invariants:
+        Safe alternatives considered:
+    validations:
+      required: false
+
+  - type: dropdown
+    id: compatibility
+    attributes:
+      label: "Backward Compatibility"
+      description: Select the expected compatibility impact.
+      options:
+        - Fully Backward Compatible
+        - Internal Implementation Only
+        - Potential Breaking Change
+        - Breaking Change
+        - Requires Further Assessment
+    validations:
+      required: false
+
+  - type: textarea
+    id: tradeoffs
+    attributes:
+      label: "Trade-offs"
+      description: Describe potential disadvantages or additional complexity introduced by this optimization.
+      placeholder: |
+        Memory usage vs. execution speed:
+        CPU usage vs. latency:
+        Throughput vs. latency:
+        Binary size vs. execution speed:
+        Compilation time vs. runtime performance:
+        Code complexity vs. performance improvement:
+        Portability implications:
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives Considered"
+      description: Describe alternative optimization strategies and their potential advantages or limitations.
+      placeholder: |
+        Alternative approach:
+        Expected benefits:
+        Limitations:
+        Reason for selecting the proposed approach:
+    validations:
+      required: false
+
+  - type: textarea
+    id: validation
+    attributes:
+      label: "Validation Strategy"
+      description: Explain how the optimization will be evaluated and verified.
+      placeholder: |
+        Benchmark comparison:
+        Profiling methodology:
+        Regression testing:
+        Functional correctness:
+        Supported platform validation:
+        Memory safety verification:
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance Criteria"
+      description: Define measurable conditions for successful implementation.
+      placeholder: |
+        - [ ] Performance improvement demonstrated.
+        - [ ] Benchmark results reproducible.
+        - [ ] Existing functionality preserved.
+        - [ ] No unacceptable performance regressions introduced.
+        - [ ] Memory safety guarantees preserved.
+        - [ ] Architectural boundaries respected.
+        - [ ] Relevant tests passing.
+        - [ ] Performance characteristics documented.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include flame graphs, profiling reports, comparisons, references, or related discussions.
+    validations:
+      required: false

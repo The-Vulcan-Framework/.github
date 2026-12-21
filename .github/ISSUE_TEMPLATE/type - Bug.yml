@@ -1,0 +1,369 @@
+name: 🐞 Bug Report
+description: Report a bug, regression, or unexpected behavior within The Vulcan Framework ecosystem.
+type: Bug
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report a bug in
+        **The Vulcan Framework**.
+
+        Please provide sufficient information to help us
+        reproduce, investigate, and resolve the issue.
+
+        > [!WARNING]
+        > Do not report security vulnerabilities through public issues.
+        > Follow our [Security Policy](https://github.com/The-Vulcan-Framework/.github/blob/master/.github/SECURITY.md)
+        > for private vulnerability reporting.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version of this repository or component where the issue occurs.
+      placeholder: "e.g. v1.2.0, develop, or commit SHA"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: product-edition
+    attributes:
+      label: "Product Edition"
+      description: Select the affected Vulcan edition.
+      options:
+        - Standard
+        - Professional
+        - Enterprise
+        - Edition-independent
+        - Unknown
+    validations:
+      required: true
+
+  - type: input
+    id: affected-component
+    attributes:
+      label: "Affected Component"
+      description: Specify the affected crate, module, or component.
+      placeholder: "e.g. vulcan-foundation, configuration, or routing"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: bug-type
+    attributes:
+      label: "Bug Type"
+      description: Select the category that best describes the issue.
+      options:
+        - Incorrect Behavior
+        - Unexpected Result
+        - Runtime Error
+        - Panic / Crash
+        - Compilation Error
+        - Dependency Conflict
+        - Configuration Issue
+        - Memory Leak
+        - Resource Leak
+        - Concurrency Issue
+        - Deadlock
+        - Performance Regression
+        - Compatibility Issue
+        - Platform-specific Issue
+        - Installation / Build Issue
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: regression
+    attributes:
+      label: "Regression"
+      description: Did this functionality work correctly in a previous version?
+      options:
+        - "Yes"
+        - "No"
+        - Unknown
+    validations:
+      required: true
+
+  - type: input
+    id: last-working-version
+    attributes:
+      label: "Last Known Working Version"
+      description: Enter the last version where the issue did not occur, if known.
+      placeholder: "e.g. v1.1.4 or commit SHA"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: reproducibility
+    attributes:
+      label: "Reproducibility"
+      description: How frequently does the issue occur?
+      options:
+        - Always
+        - Frequently
+        - Occasionally
+        - Rarely
+        - Only Once
+        - Unknown
+    validations:
+      required: true
+
+  - type: input
+    id: rust-version
+    attributes:
+      label: "Rust Version"
+      description: Provide the output of `rustc --version`, if applicable.
+      placeholder: "e.g. rustc 1.85.0"
+    validations:
+      required: false
+
+  - type: input
+    id: cargo-version
+    attributes:
+      label: "Cargo Version"
+      description: Provide the output of `cargo --version`, if applicable.
+      placeholder: "e.g. cargo 1.85.0"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: rust-channel
+    attributes:
+      label: "Rust Toolchain Channel"
+      description: Select the Rust toolchain channel used.
+      options:
+        - Stable
+        - Beta
+        - Nightly
+        - Custom
+        - Unknown
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: dropdown
+    id: operating-system
+    attributes:
+      label: "Operating System"
+      description: Select all operating systems where the issue occurs.
+      multiple: true
+      options:
+        - Windows
+        - Linux
+        - macOS
+        - FreeBSD
+        - Android
+        - iOS
+        - Other
+    validations:
+      required: false
+
+  - type: dropdown
+    id: architecture
+    attributes:
+      label: "CPU Architecture"
+      description: Select the affected processor architectures.
+      multiple: true
+      options:
+        - x86_64
+        - x86
+        - AArch64 (ARM64)
+        - ARM (32-bit)
+        - RISC-V
+        - WebAssembly
+        - Other
+        - Unknown
+    validations:
+      required: false
+
+  - type: input
+    id: target-triple
+    attributes:
+      label: "Compilation Target"
+      description: Specify the Rust compilation target triple, if known.
+      placeholder: "e.g. x86_64-pc-windows-msvc or x86_64-unknown-linux-gnu"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: build-profile
+    attributes:
+      label: "Build Profile"
+      description: Select the Cargo build profiles affected.
+      multiple: true
+      options:
+        - Development (dev)
+        - Release (release)
+        - Test (test)
+        - Benchmark (bench)
+        - Custom
+        - Unknown
+    validations:
+      required: false
+
+  - type: textarea
+    id: cargo-features
+    attributes:
+      label: "Cargo Features"
+      description: Specify enabled or disabled Cargo features and relevant dependency configuration.
+      placeholder: |
+        Default features enabled:
+        Enabled features:
+        Disabled features:
+        Relevant Cargo.toml configuration:
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have searched existing issues for similar reports.
+          required: true
+        - label: I have reviewed the relevant documentation.
+          required: true
+        - label: I have checked whether the issue persists in the latest applicable release.
+          required: false
+        - label: I have removed sensitive information from the provided examples and diagnostic output.
+          required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Bug Description"
+      description: Provide a clear and concise description of the problem.
+      placeholder: |
+        Describe the issue and the circumstances under which it occurs.
+        Explain which functionality is affected.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: "Expected Behavior"
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: "Actual Behavior"
+      description: What actually happened instead?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: "Steps to Reproduce"
+      description: Provide the steps required to reproduce the issue or describe the known conditions if reproduction is unreliable.
+      placeholder: |
+        1. Create a new project using ...
+        2. Configure ...
+        3. Execute ...
+        4. Observe ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: minimal-example
+    attributes:
+      label: "Minimal Reproducible Example"
+      description: Provide the smallest possible Rust example that demonstrates the issue.
+      placeholder: |
+        fn main() {
+            // Reproduce the issue here.
+        }
+      render: rust
+    validations:
+      required: false
+
+  - type: textarea
+    id: cargo-configuration
+    attributes:
+      label: "Cargo Configuration"
+      description: Include relevant sections of Cargo.toml, if applicable.
+      placeholder: |
+        [package]
+        name = "example"
+        version = "0.1.0"
+        edition = "2024"
+
+        [dependencies]
+      render: toml
+    validations:
+      required: false
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: "Additional Environment Details"
+      description: Provide any additional environment information relevant to the issue.
+      placeholder: |
+        - OS version:
+        - Rust Edition:
+        - Compiler host:
+        - Linker:
+        - Runtime environment:
+        - Deployment type:
+        - Environment variables (sanitized):
+        - Additional configuration:
+    validations:
+      required: false
+
+  - type: textarea
+    id: command
+    attributes:
+      label: "Build / Execution Command"
+      description: Provide the exact command used to build, test, or run the affected component.
+      placeholder: |
+        cargo run --release
+      render: shell
+    validations:
+      required: false
+
+  - type: textarea
+    id: compiler-output
+    attributes:
+      label: "Compiler Output"
+      description: Include relevant compiler errors or warnings, if applicable.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Logs / Panic / Stack Trace"
+      description: Include relevant logs, panic messages, or backtraces. Remove sensitive information before submitting.
+      placeholder: |
+        Include the relevant diagnostic output.
+
+        For Rust panics, consider enabling RUST_BACKTRACE=1
+        when reproducing the issue.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: "Available Workaround"
+      description: Describe any temporary solution or workaround you have identified.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include screenshots, related issues, references, or other information that may assist the investigation.
+    validations:
+      required: false

@@ -1,0 +1,350 @@
+name: 🔐 Security
+description: Track security improvements, hardening, publicly disclosed vulnerabilities, and preventive security measures.
+type: Security
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        > [!CAUTION]
+        > **DO NOT REPORT UNDISCLOSED SECURITY VULNERABILITIES HERE.**
+        >
+        > This is a public issue template. Do not include exploit
+        > details, proofs of concept, credentials, access tokens,
+        > private keys, or confidential information.
+        >
+        > Report suspected vulnerabilities privately in accordance
+        > with our [Security Policy](https://github.com/The-Vulcan-Framework/.github/blob/master/.github/SECURITY.md).
+
+        Use this template for security hardening, preventive improvements,
+        publicly disclosed vulnerabilities, and security maintenance.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the publicly documented affected version, if applicable.
+      placeholder: "e.g. v1.2.0"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: security-type
+    attributes:
+      label: "Security Type"
+      description: Select the type of security-related work.
+      multiple: true
+      options:
+        - Security Hardening
+        - Preventive Security Improvement
+        - Publicly Disclosed Vulnerability
+        - Dependency Security Update
+        - Security Advisory Follow-up
+        - Security Audit Follow-up
+        - Security Configuration
+        - Security Policy Enforcement
+        - Security Testing
+        - Security Documentation
+        - Supply Chain Security
+        - Security Monitoring
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: security-area
+    attributes:
+      label: "Security Area"
+      description: Select all applicable security domains.
+      multiple: true
+      options:
+        - Memory Safety
+        - Unsafe Rust
+        - Thread Safety
+        - Concurrency
+        - Input Validation
+        - Output Encoding
+        - Authentication
+        - Authorization
+        - Access Control
+        - Session Management
+        - Credentials Management
+        - Secrets Management
+        - Cryptographic Implementation
+        - Transport Security
+        - Data Protection
+        - Data Integrity
+        - Privacy
+        - Error Handling
+        - Logging and Diagnostics
+        - Resource Management
+        - Dependency Security
+        - Supply Chain Security
+        - File System Security
+        - Network Security
+        - Database Security
+        - API Security
+        - Configuration Security
+        - CI/CD Security
+        - Infrastructure Security
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: "Security Severity"
+      description: Select the published severity or estimated priority for preventive security work.
+      options:
+        - Informational
+        - Low
+        - Medium
+        - High
+        - Critical
+        - Requires Assessment
+        - Not Applicable
+    validations:
+      required: true
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Affected Architectural Layers"
+      description: Select the architectural layers relevant to this security task.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Infrastructure / Tooling
+        - CI/CD
+        - Not Applicable
+        - Unknown
+    validations:
+      required: false
+
+  - type: dropdown
+    id: product-edition
+    attributes:
+      label: "Affected Product Editions"
+      description: Select the publicly documented editions affected by this security task.
+      multiple: true
+      options:
+        - Standard
+        - Professional
+        - Enterprise
+        - Edition-independent
+        - Unknown
+    validations:
+      required: false
+
+  - type: input
+    id: affected-component
+    attributes:
+      label: "Affected Component"
+      description: Specify the relevant crate, module, service, or infrastructure component.
+      placeholder: "e.g. vulcan-foundation or vulcan-runtime"
+    validations:
+      required: false
+
+  - type: input
+    id: cve
+    attributes:
+      label: "CVE Reference"
+      description: Provide the publicly disclosed CVE identifier, if applicable.
+      placeholder: "CVE-YYYY-NNNNN"
+    validations:
+      required: false
+
+  - type: input
+    id: ghsa
+    attributes:
+      label: "GitHub Security Advisory"
+      description: Provide the published GitHub Security Advisory identifier, if applicable.
+      placeholder: "GHSA-xxxx-xxxx-xxxx"
+    validations:
+      required: false
+
+  - type: input
+    id: rustsec
+    attributes:
+      label: "RustSec Advisory"
+      description: Provide the published RustSec advisory identifier, if applicable.
+      placeholder: "RUSTSEC-YYYY-NNNN"
+    validations:
+      required: false
+
+  - type: input
+    id: advisory-url
+    attributes:
+      label: "Public Security Advisory URL"
+      description: Provide a link to the official published security advisory.
+      placeholder: "https://rustsec.org/advisories/..."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Security Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have reviewed the Vulcan Security Policy.
+          required: true
+        - label: This issue does not disclose an unpublished security vulnerability.
+          required: true
+        - label: I have excluded credentials, secrets, exploit details, and confidential information.
+          required: true
+        - label: I have searched existing public security issues and advisories.
+          required: true
+
+  - type: textarea
+    id: security-summary
+    attributes:
+      label: "Security Summary"
+      description: Describe the security improvement or publicly disclosed issue being addressed.
+      placeholder: |
+        What security-related work is required?
+        Why is this improvement necessary?
+        What security objective should be achieved?
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Security Impact"
+      description: Describe the expected security benefits or publicly documented impact.
+      placeholder: |
+        Affected functionality:
+        Security requirements:
+        Expected improvements:
+        Relevant public advisory:
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-changes
+    attributes:
+      label: "Proposed Security Improvements"
+      description: Describe the proposed preventive measures, maintenance tasks, or remediation activities.
+      placeholder: |
+        - Improvement 1
+        - Improvement 2
+        - Improvement 3
+    validations:
+      required: false
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependency Security"
+      description: Provide publicly available information about dependencies requiring security updates.
+      placeholder: |
+        Crate name:
+        Current version:
+        Recommended fixed version:
+        Dependency type:
+        Public advisory:
+    validations:
+      required: false
+
+  - type: textarea
+    id: rust-safety
+    attributes:
+      label: "Rust Safety Considerations"
+      description: Describe relevant Rust safety requirements and preventive improvements.
+      placeholder: |
+        Memory safety requirements:
+        Ownership and borrowing considerations:
+        Thread safety requirements:
+        Unsafe code review requirements:
+        Error handling requirements:
+    validations:
+      required: false
+
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: "Mitigation and Remediation"
+      description: Reference approved mitigation guidance or publicly documented remediation steps.
+      placeholder: |
+        Recommended updates:
+        Published mitigation guidance:
+        Required configuration changes:
+        Long-term preventive measures:
+    validations:
+      required: false
+
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: "Compatibility Considerations"
+      description: Describe potential compatibility implications of the proposed security changes.
+      placeholder: |
+        Public API impact:
+        Configuration changes:
+        Dependency compatibility:
+        MSRV implications:
+        Migration requirements:
+    validations:
+      required: false
+
+  - type: textarea
+    id: validation
+    attributes:
+      label: "Security Validation"
+      description: Describe how the proposed security improvements should be verified.
+      placeholder: |
+        - Security review
+        - Dependency audit
+        - Regression testing
+        - Configuration validation
+        - Compatibility testing
+        - CI/CD validation
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance Criteria"
+      description: Define the conditions required to complete this security task.
+      placeholder: |
+        - [ ] Security requirements addressed.
+        - [ ] Relevant dependencies updated.
+        - [ ] Security review completed.
+        - [ ] Regression tests passing.
+        - [ ] Dependency audit completed.
+        - [ ] Compatibility requirements verified.
+        - [ ] Documentation updated.
+        - [ ] Follow-up actions documented.
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "Public References"
+      description: Include publicly available advisories, standards, documentation, or related issues.
+      placeholder: |
+        - Public security advisory
+        - RustSec advisory
+        - Official dependency documentation
+        - Security standard
+        - Related public issue
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include only non-sensitive information suitable for public disclosure.
+    validations:
+      required: false

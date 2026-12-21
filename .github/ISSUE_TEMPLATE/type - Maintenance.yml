@@ -1,0 +1,427 @@
+name: 🛠️ Maintenance
+description: Planned maintenance, upgrades, migrations, and technical upkeep across The Vulcan Framework ecosystem.
+type: Maintenance
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to plan maintenance activities that preserve
+        or improve the stability, reliability, compatibility, and
+        long-term maintainability of The Vulcan Framework.
+
+        For smaller housekeeping tasks, use the Chore issue template.
+
+        > [!IMPORTANT]
+        > Report undisclosed security vulnerabilities privately
+        > through our [Security Policy](https://github.com/The-Vulcan-Framework/.github/blob/master/.github/SECURITY.md).
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version where maintenance work applies, if relevant.
+      placeholder: "e.g. v1.2.0"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: maintenance-type
+    attributes:
+      label: "Maintenance Type"
+      description: Select all applicable maintenance categories.
+      multiple: true
+      options:
+        - Dependency Maintenance
+        - Dependency Upgrade
+        - Rust Toolchain Upgrade
+        - Rust Edition Migration
+        - MSRV Update
+        - Cargo Workspace Maintenance
+        - Code Cleanup
+        - Refactoring
+        - Technical Debt Reduction
+        - Performance Maintenance
+        - Security Maintenance
+        - Compatibility Maintenance
+        - Platform Maintenance
+        - Infrastructure Update
+        - CI/CD Maintenance
+        - Build System Maintenance
+        - Configuration Migration
+        - Database Maintenance
+        - Documentation Maintenance
+        - Testing Infrastructure
+        - Benchmark Maintenance
+        - Repository Maintenance
+        - Release Infrastructure
+        - Development Tooling
+        - Service Maintenance
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: maintenance-category
+    attributes:
+      label: "Maintenance Category"
+      description: Select the primary purpose of this maintenance.
+      options:
+        - Preventive Maintenance
+        - Corrective Maintenance
+        - Adaptive Maintenance
+        - Perfective Maintenance
+        - Emergency Maintenance
+        - Scheduled Maintenance
+    validations:
+      required: false
+
+  - type: dropdown
+    id: maintenance-scope
+    attributes:
+      label: "Maintenance Scope"
+      description: Select the scope of the maintenance activity.
+      multiple: true
+      options:
+        - Single Component
+        - Single Module
+        - Single Crate
+        - Single Repository
+        - Cargo Workspace
+        - Multiple Repositories
+        - Architectural Layer
+        - Framework-wide
+        - Organization-wide
+        - Infrastructure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Affected Architectural Layers"
+      description: Select the architectural layers affected by this maintenance.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Infrastructure / Tooling
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: dropdown
+    id: product-edition
+    attributes:
+      label: "Affected Product Editions"
+      description: Select the Vulcan editions affected by this maintenance.
+      multiple: true
+      options:
+        - Standard
+        - Professional
+        - Enterprise
+        - Edition-independent
+    validations:
+      required: false
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: "Affected Environments"
+      description: Select the environments involved in this maintenance.
+      multiple: true
+      options:
+        - Local
+        - Development
+        - Testing
+        - Staging
+        - Production
+        - CI/CD
+        - Infrastructure
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have reviewed existing maintenance tasks and related issues.
+          required: true
+        - label: I have identified the affected components and maintenance scope.
+          required: true
+        - label: I have considered potential compatibility and operational implications.
+          required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Description"
+      description: Describe the maintenance work that needs to be performed.
+      placeholder: |
+        What needs to be maintained or upgraded?
+        What is the current state?
+        What is the expected outcome?
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: "Reason for Maintenance"
+      description: Explain why this maintenance activity is necessary.
+      placeholder: |
+        What problems or limitations currently exist?
+        What are the benefits of this maintenance?
+        What are the consequences of postponing it?
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Affected Components"
+      description: Identify the repositories, crates, modules, services, or infrastructure affected.
+      placeholder: |
+        Affected repositories:
+        - ...
+
+        Affected crates or modules:
+        - ...
+
+        Affected configuration files:
+        - ...
+
+        Affected infrastructure:
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: changes
+    attributes:
+      label: "Planned Changes"
+      description: List the maintenance tasks and changes to be performed.
+      placeholder: |
+        - [ ] Task 1
+        - [ ] Task 2
+        - [ ] Task 3
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependency Changes"
+      description: Specify any dependencies, libraries, or tools being upgraded, replaced, or removed.
+      placeholder: |
+        Dependency name:
+        Current version:
+        Target version:
+        Reason for change:
+        Compatibility implications:
+        Licensing implications:
+    validations:
+      required: false
+
+  - type: textarea
+    id: toolchain
+    attributes:
+      label: "Rust Toolchain and Configuration"
+      description: Describe changes to Rust, Cargo, build configuration, or development tooling.
+      placeholder: |
+        Current Rust version:
+        Target Rust version:
+        Current MSRV:
+        Target MSRV:
+        Rust Edition:
+        Cargo configuration changes:
+        Feature flag changes:
+        Required development tools:
+    validations:
+      required: false
+
+  - type: dropdown
+    id: compatibility
+    attributes:
+      label: "Backward Compatibility"
+      description: Select the expected compatibility impact.
+      options:
+        - No Compatibility Impact
+        - Fully Backward Compatible
+        - Requires Migration
+        - Requires Deprecation
+        - Potential Breaking Change
+        - Breaking Change
+        - Requires Further Assessment
+    validations:
+      required: false
+
+  - type: textarea
+    id: migration
+    attributes:
+      label: "Migration Requirements"
+      description: Describe any migration or transition steps required.
+      placeholder: |
+        Configuration migration:
+        Dependency migration:
+        Data migration:
+        Required downstream changes:
+        User actions:
+    validations:
+      required: false
+
+  - type: dropdown
+    id: risk-level
+    attributes:
+      label: "Risk Level"
+      description: Select the estimated risk associated with this maintenance.
+      options:
+        - None
+        - Low
+        - Medium
+        - High
+        - Critical
+        - Requires Assessment
+    validations:
+      required: false
+
+  - type: textarea
+    id: risk
+    attributes:
+      label: "Risk and Impact Assessment"
+      description: Describe potential risks and side effects introduced by this maintenance.
+      placeholder: |
+        Functional impact:
+        Architectural impact:
+        Performance impact:
+        Security implications:
+        Compatibility concerns:
+        Operational risks:
+        Risk mitigation:
+    validations:
+      required: false
+
+  - type: dropdown
+    id: downtime
+    attributes:
+      label: "Expected Service Impact"
+      description: Select the expected impact on service availability.
+      options:
+        - No Service Impact
+        - Temporary Performance Degradation
+        - Partial Service Interruption
+        - Complete Service Interruption
+        - Service Restart Required
+        - Requires Assessment
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: textarea
+    id: maintenance-window
+    attributes:
+      label: "Maintenance Window"
+      description: Provide scheduling details if coordinated maintenance is required.
+      placeholder: |
+        Planned start (UTC):
+        Planned end (UTC):
+        Estimated duration:
+        Expected downtime:
+        Notification requirements:
+    validations:
+      required: false
+
+  - type: textarea
+    id: execution-plan
+    attributes:
+      label: "Execution Plan"
+      description: Describe the sequence of actions required to perform the maintenance.
+      placeholder: |
+        Preparation:
+        1. ...
+
+        Execution:
+        1. ...
+
+        Post-maintenance verification:
+        1. ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: rollback
+    attributes:
+      label: "Rollback Strategy"
+      description: Describe how the previous working state can be restored if maintenance fails.
+      placeholder: |
+        Rollback conditions:
+        Backup requirements:
+        Recovery procedure:
+        Estimated recovery time:
+        Recovery verification:
+    validations:
+      required: false
+
+  - type: textarea
+    id: validation
+    attributes:
+      label: "Testing and Validation"
+      description: Describe how the maintenance work will be verified.
+      placeholder: |
+        - Verify successful compilation.
+        - Run unit and integration tests.
+        - Run documentation tests.
+        - Verify dependency compatibility.
+        - Validate supported Rust versions.
+        - Verify supported platforms.
+        - Validate affected CI/CD workflows.
+        - Confirm expected system behavior.
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance Criteria"
+      description: Define the conditions required to complete this maintenance task.
+      placeholder: |
+        - [ ] Planned maintenance tasks completed.
+        - [ ] Dependencies and configurations verified.
+        - [ ] Compatibility requirements satisfied.
+        - [ ] Relevant tests passing.
+        - [ ] No unintended regressions introduced.
+        - [ ] Required documentation updated.
+        - [ ] Operational stability verified.
+        - [ ] Follow-up tasks identified.
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "Related References"
+      description: Include related issues, release notes, migration guides, RFCs, or technical documentation.
+      placeholder: |
+        - Related issue
+        - Dependency release notes
+        - Migration guide
+        - Relevant RFC or ADR
+        - Maintenance announcement
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include sanitized logs, configuration examples, or additional technical information.
+    validations:
+      required: false

@@ -1,0 +1,179 @@
+name: 🧹 Chore
+description: Routine maintenance, housekeeping, and non-functional changes within The Vulcan Framework ecosystem.
+type: Chore
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for routine maintenance and housekeeping
+        tasks that preserve existing functionality, public APIs,
+        and architectural behavior.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version of this repository where the chore applies, if relevant.
+      placeholder: "e.g. v1.2.0"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: chore-type
+    attributes:
+      label: "Chore Type"
+      description: Select the type of maintenance task.
+      options:
+        - Dependency Update
+        - Dependency Cleanup
+        - Cargo Configuration
+        - Cargo Workspace Maintenance
+        - Rust Toolchain Update
+        - Code Formatting (Rustfmt)
+        - Linting / Static Analysis (Clippy)
+        - Code Cleanup
+        - File / Directory Rename
+        - File / Directory Organization
+        - Build Configuration
+        - CI/CD Configuration
+        - GitHub Actions Maintenance
+        - GitHub Repository Configuration
+        - Development Tooling
+        - Documentation Cleanup
+        - Examples Cleanup
+        - Test Maintenance
+        - Benchmark Maintenance
+        - Configuration Update
+        - Metadata Update
+        - Repository Cleanup
+        - Resource Maintenance
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: "Task Scope"
+      description: Select the scope of this maintenance task.
+      options:
+        - Single File
+        - Single Module
+        - Single Crate
+        - Single Repository
+        - Cargo Workspace
+        - Multiple Repositories
+        - Organization-wide
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have searched existing issues for similar maintenance tasks.
+          required: true
+        - label: This task is intended to preserve existing application behavior.
+          required: true
+        - label: This task does not introduce new features or breaking API changes.
+          required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Description"
+      description: Describe the maintenance or housekeeping work that needs to be performed.
+      placeholder: |
+        Explain what needs to be updated, reorganized,
+        cleaned up, or maintained.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: "Reason"
+      description: Explain why this maintenance task is necessary.
+      placeholder: |
+        What problem does this task address?
+        How does it improve consistency or maintainability?
+    validations:
+      required: true
+
+  - type: textarea
+    id: changes
+    attributes:
+      label: "Proposed Changes"
+      description: List the specific changes required to complete this task.
+      placeholder: |
+        - [ ] Change 1
+        - [ ] Change 2
+        - [ ] Change 3
+    validations:
+      required: true
+
+  - type: textarea
+    id: affected-components
+    attributes:
+      label: "Affected Components"
+      description: List the repositories, crates, modules, directories, or files involved.
+      placeholder: |
+        - Cargo.toml
+        - Cargo.lock
+        - .rustfmt.toml
+        - .github/workflows/
+    validations:
+      required: false
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependency Changes"
+      description: Specify any dependencies or development tools being updated, added, or removed.
+      placeholder: |
+        Dependency:
+        Current version:
+        Target version:
+        Reason for change:
+    validations:
+      required: false
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Impact Analysis"
+      description: Describe any indirect effects on development, builds, testing, or maintenance.
+      placeholder: |
+        Functional impact:
+        Build impact:
+        Dependency impact:
+        Developer workflow impact:
+        Compatibility considerations:
+    validations:
+      required: true
+
+  - type: textarea
+    id: validation
+    attributes:
+      label: "Validation"
+      description: Describe how the maintenance changes should be verified.
+      placeholder: |
+        - Verify that the project builds successfully.
+        - Run relevant tests.
+        - Verify formatting and linting.
+        - Confirm that existing functionality is preserved.
+        - Verify affected CI/CD workflows.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include relevant logs, references, configuration details, or additional notes for maintainers.
+    validations:
+      required: false

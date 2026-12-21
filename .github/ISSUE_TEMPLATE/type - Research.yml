@@ -1,0 +1,408 @@
+name: 🔬 Research
+description: Technical investigation, analysis, benchmarking, and information gathering to support decisions within The Vulcan Framework ecosystem.
+type: Research
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to investigate technical questions,
+        evaluate alternatives, and gather evidence supporting
+        architectural, technical, or strategic decisions.
+
+        Research findings should be documented and reproducible
+        where applicable.
+
+        For experimental implementations and proofs of concept,
+        use the Experiment issue template.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version this research relates to, if applicable.
+      placeholder: "e.g. v1.2.0"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: research-type
+    attributes:
+      label: "Research Type"
+      description: Select all applicable research categories.
+      multiple: true
+      options:
+        - Technical Analysis
+        - Architecture Comparison
+        - Technology Evaluation
+        - Rust Language Features
+        - Rust Ecosystem Evaluation
+        - Crate / Library Evaluation
+        - Dependency Evaluation
+        - Framework Comparison
+        - Algorithm Analysis
+        - Data Structure Analysis
+        - Memory Management
+        - Performance Evaluation
+        - Benchmarking
+        - Concurrency and Parallelism
+        - Asynchronous Execution
+        - Platform Compatibility
+        - Security Research
+        - Standards Evaluation
+        - API Design Research
+        - Design Pattern Evaluation
+        - Development Tooling
+        - Infrastructure Evaluation
+        - Feasibility Analysis
+        - Licensing Evaluation
+        - Market / Technology Review
+        - Data Analysis
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: research-scope
+    attributes:
+      label: "Research Scope"
+      description: Select the expected scope of this research.
+      options:
+        - Single Component
+        - Single Crate
+        - Single Repository
+        - Multiple Repositories
+        - Architectural Layer
+        - Framework-wide
+        - Organization-wide
+        - External Technology
+        - To Be Determined
+    validations:
+      required: false
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Relevant Architectural Layers"
+      description: Select the architectural layers relevant to this research.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Not Applicable
+        - To Be Determined
+    validations:
+      required: false
+
+  - type: dropdown
+    id: research-method
+    attributes:
+      label: "Research Method"
+      description: Select the methods that will be used during the investigation.
+      multiple: true
+      options:
+        - Documentation Review
+        - Technical Specification Review
+        - Academic Literature Review
+        - Source Code Analysis
+        - Comparative Analysis
+        - Benchmark Analysis
+        - Profiling Analysis
+        - Complexity Analysis
+        - Compatibility Assessment
+        - Dependency Analysis
+        - Community Feedback
+        - Case Study
+        - Expert Evaluation
+        - Other
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have searched existing research, proposals, and discussions.
+          required: true
+        - label: This issue focuses on research and evaluation without production implementation.
+          required: true
+        - label: I understand that research findings require evaluation before adoption.
+          required: true
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: "Research Objective"
+      description: Describe the technical or strategic decision this research should support.
+      placeholder: |
+        What question should this research answer?
+        Why is this investigation necessary?
+        What decision depends on the findings?
+    validations:
+      required: true
+
+  - type: textarea
+    id: background
+    attributes:
+      label: "Background and Motivation"
+      description: Provide relevant background information and explain the motivation for this research.
+      placeholder: |
+        Current situation:
+        Existing limitations:
+        Technical challenges:
+        Expected benefits:
+    validations:
+      required: false
+
+  - type: textarea
+    id: research-questions
+    attributes:
+      label: "Research Questions"
+      description: List the specific questions that should be answered.
+      placeholder: |
+        1. Research question 1
+        2. Research question 2
+        3. Research question 3
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Scope"
+      description: Define the boundaries of this investigation.
+      placeholder: |
+        Included:
+        - ...
+
+        Excluded:
+        - ...
+
+        Assumptions:
+        - ...
+
+        Constraints:
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: methodology
+    attributes:
+      label: "Research Methodology"
+      description: Explain how the research will be conducted and evaluated.
+      placeholder: |
+        Research approach:
+        Information sources:
+        Comparison methodology:
+        Measurement techniques:
+        Validation process:
+    validations:
+      required: true
+
+  - type: textarea
+    id: candidates
+    attributes:
+      label: "Candidates and Alternatives"
+      description: Identify the technologies, implementations, or approaches being evaluated.
+      placeholder: |
+        - Candidate A
+        - Candidate B
+        - Candidate C
+        - Existing implementation
+    validations:
+      required: false
+
+  - type: dropdown
+    id: evaluation-criteria
+    attributes:
+      label: "Evaluation Criteria"
+      description: Select the criteria relevant to this research.
+      multiple: true
+      options:
+        - Functional Suitability
+        - Performance
+        - Memory Efficiency
+        - Algorithmic Complexity
+        - Compilation Time
+        - Binary Size
+        - Type Safety
+        - Memory Safety
+        - Security
+        - Reliability
+        - Maintainability
+        - Modularity
+        - Extensibility
+        - Portability
+        - Scalability
+        - API Ergonomics
+        - Architectural Compatibility
+        - Rust Stable Compatibility
+        - MSRV Compatibility
+        - no_std Compatibility
+        - Dependency Footprint
+        - Licensing
+        - Documentation Quality
+        - Community Adoption
+        - Maintenance Activity
+        - Long-term Sustainability
+        - Operational Cost
+        - Other
+    validations:
+      required: false
+
+  - type: textarea
+    id: comparison
+    attributes:
+      label: "Comparative Analysis"
+      description: Compare the evaluated alternatives using consistent criteria.
+      placeholder: |
+        | Criterion | Candidate A | Candidate B | Candidate C |
+        |-----------|-------------|-------------|-------------|
+        | Performance | | | |
+        | Memory usage | | | |
+        | Maintainability | | | |
+        | Dependencies | | | |
+        | Compatibility | | | |
+        | Licensing | | | |
+    validations:
+      required: false
+
+  - type: textarea
+    id: findings
+    attributes:
+      label: "Research Findings"
+      description: Document observations, measurements, comparisons, and supporting evidence.
+      placeholder: |
+        Key findings:
+        - ...
+
+        Supporting evidence:
+        - ...
+
+        Unexpected observations:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: analysis
+    attributes:
+      label: "Analysis"
+      description: Interpret the findings and explain their implications for Vulcan.
+      placeholder: |
+        Architectural implications:
+        Technical implications:
+        Performance implications:
+        Compatibility implications:
+        Long-term maintenance implications:
+    validations:
+      required: false
+
+  - type: textarea
+    id: standards-alignment
+    attributes:
+      label: "Alignment with Vulcan Standards"
+      description: Evaluate the findings against existing Vulcan principles and standards.
+      placeholder: |
+        Core Principles (CP):
+        Technology Standards (TS):
+        Architectural Standards (AS):
+        Existing architectural decisions:
+        Potential exceptions:
+    validations:
+      required: false
+
+  - type: textarea
+    id: recommendation
+    attributes:
+      label: "Recommendation"
+      description: Provide a recommendation supported by the research findings.
+      placeholder: |
+        Recommended approach:
+        Supporting evidence:
+        Expected benefits:
+        Accepted trade-offs:
+        Conditions for adoption:
+    validations:
+      required: false
+
+  - type: textarea
+    id: limitations
+    attributes:
+      label: "Limitations and Constraints"
+      description: Identify uncertainties, missing information, or limitations of the research.
+      placeholder: |
+        Missing information:
+        Unverified assumptions:
+        Measurement limitations:
+        Potential sources of bias:
+        Remaining uncertainties:
+    validations:
+      required: false
+
+  - type: dropdown
+    id: recommended-next-step
+    attributes:
+      label: "Recommended Next Step"
+      description: Select the recommended direction following this investigation.
+      multiple: true
+      options:
+        - Continue Research
+        - Conduct an Experiment
+        - Develop a Proof of Concept
+        - Submit a Proposal
+        - Prepare an RFC
+        - Create an Architecture Issue
+        - Create a Feature Request
+        - Create an Enhancement Request
+        - Create an Optimization Issue
+        - Document Findings
+        - Defer Decision
+        - No Further Action
+    validations:
+      required: false
+
+  - type: textarea
+    id: next-steps
+    attributes:
+      label: "Follow-up Actions"
+      description: Describe the activities required after completing this research.
+      placeholder: |
+        - [ ] Document research findings.
+        - [ ] Validate remaining assumptions.
+        - [ ] Present findings to maintainers.
+        - [ ] Create relevant follow-up issues.
+        - [ ] Prepare an RFC if required.
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "References and Sources"
+      description: Include official documentation, specifications, papers, benchmarks, or other supporting sources.
+      placeholder: |
+        - Official documentation
+        - Technical specifications
+        - Research papers
+        - Benchmark reports
+        - External repositories
+        - Related discussions
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include diagrams, charts, notes, or additional supporting materials.
+    validations:
+      required: false

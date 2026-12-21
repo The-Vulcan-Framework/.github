@@ -1,0 +1,407 @@
+name: 💡 Proposal
+description: Structured proposals for new concepts, architectural directions, workflows, or improvements before formal evaluation or implementation.
+type: Proposal
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to present a structured proposal for
+        improving **The Vulcan Framework** ecosystem.
+
+        Proposals provide an opportunity to evaluate potential
+        solutions, benefits, risks, and architectural implications
+        before committing to implementation.
+
+        For early-stage concepts, use our
+        [Ideas Discussions](https://github.com/orgs/The-Vulcan-Framework/discussions/categories/ideas).
+
+        Proposals requiring formal architectural or organizational
+        approval must follow the applicable RFC process defined
+        in the [Governance Model](https://github.com/The-Vulcan-Framework/.github/blob/master/.github/GOVERNANCE.md).
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version this proposal relates to, if applicable.
+      placeholder: "e.g. v1.2.0"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: proposal-type
+    attributes:
+      label: "Proposal Type"
+      description: Select the categories relevant to this proposal.
+      multiple: true
+      options:
+        - New Concept / Idea
+        - Architecture Proposal
+        - API Design Proposal
+        - New Component
+        - New Crate
+        - New Capability
+        - New Adapter
+        - Runtime Improvement
+        - Performance Improvement
+        - Memory Management
+        - Technology Adoption
+        - Dependency Strategy
+        - Platform Support
+        - Developer Experience (DX)
+        - User Experience (UX)
+        - Development Workflow
+        - Development Standards
+        - Refactoring Direction
+        - Testing Strategy
+        - Documentation Strategy
+        - Security Improvement
+        - Infrastructure Improvement
+        - CI/CD Improvement
+        - Release Management
+        - Governance / Process Change
+        - Licensing / Distribution
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: proposal-scope
+    attributes:
+      label: "Proposal Scope"
+      description: Select the expected scope of this proposal.
+      options:
+        - Single Module
+        - Single Crate
+        - Single Repository
+        - Multiple Repositories
+        - Architectural Layer
+        - Framework-wide
+        - Organization-wide
+        - To Be Determined
+    validations:
+      required: true
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Affected Architectural Layers"
+      description: Select the architectural layers potentially affected by this proposal.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Framework-wide
+        - Not Applicable
+        - To Be Determined
+    validations:
+      required: false
+
+  - type: dropdown
+    id: product-edition
+    attributes:
+      label: "Affected Product Editions"
+      description: Select the editions potentially affected by this proposal.
+      multiple: true
+      options:
+        - Standard
+        - Professional
+        - Enterprise
+        - Edition-independent
+        - To Be Determined
+    validations:
+      required: false
+
+  - type: input
+    id: related-discussion
+    attributes:
+      label: "Related Discussion"
+      description: Reference the original discussion or idea that inspired this proposal.
+      placeholder: "https://github.com/orgs/The-Vulcan-Framework/discussions/..."
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have searched existing proposals, issues, and discussions.
+          required: true
+        - label: I understand that this proposal is subject to evaluation and approval.
+          required: true
+        - label: I understand that this proposal does not replace a required RFC.
+          required: true
+        - label: I have considered the relevant Vulcan principles and development standards.
+          required: false
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: "Summary"
+      description: Provide a concise overview of the proposal.
+      placeholder: |
+        What is being proposed?
+        What is the primary objective?
+        What outcome is expected?
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: "Problem Statement"
+      description: Describe the problem, limitation, or opportunity this proposal addresses.
+      placeholder: |
+        What is the current situation?
+        What limitations currently exist?
+        Why should this problem be addressed?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-solution
+    attributes:
+      label: "Proposed Solution"
+      description: Describe the proposed concept, approach, or solution.
+      placeholder: |
+        What should be introduced or changed?
+        How would the proposed solution work?
+        How would it integrate with the existing ecosystem?
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: "Motivation and Expected Benefits"
+      description: Explain why this proposal is valuable to Vulcan users, developers, or maintainers.
+      placeholder: |
+        Expected benefits:
+        - ...
+
+        Problems addressed:
+        - ...
+
+        Long-term value:
+        - ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: use-cases
+    attributes:
+      label: "Use Cases"
+      description: Provide practical scenarios demonstrating the value of this proposal.
+      placeholder: |
+        Use case 1:
+        - ...
+
+        Use case 2:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: proposed-design
+    attributes:
+      label: "Proposed Design"
+      description: Describe the potential technical design or implementation direction.
+      placeholder: |
+        Component responsibilities:
+        Public APIs:
+        Contracts and abstractions:
+        Dependencies:
+        Data flow:
+        Execution model:
+        Extension points:
+    validations:
+      required: false
+
+  - type: textarea
+    id: example
+    attributes:
+      label: "Example Usage"
+      description: Provide example code, configuration, pseudocode, or workflow demonstrating the proposal.
+    validations:
+      required: false
+
+  - type: textarea
+    id: standards-alignment
+    attributes:
+      label: "Alignment with Vulcan Standards"
+      description: Explain how the proposal aligns with existing principles, standards, and architectural decisions.
+      placeholder: |
+        Core Principles (CP):
+        Technology Standards (TS):
+        Architectural Standards (AS):
+        Relevant Architecture Decision Records (ADR):
+        Potential exceptions:
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: "Alternatives Considered"
+      description: Describe alternative solutions and explain their advantages and disadvantages.
+      placeholder: |
+        Alternative 1:
+        - Description
+        - Advantages
+        - Disadvantages
+
+        Alternative 2:
+        - Description
+        - Advantages
+        - Disadvantages
+
+        Consequences of maintaining the current approach:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Impact Analysis"
+      description: Describe the expected impact on existing systems, components, and workflows.
+      placeholder: |
+        Architectural impact:
+        Public API impact:
+        Performance implications:
+        Memory usage:
+        Security considerations:
+        Dependency implications:
+        Developer experience:
+        User experience:
+        Long-term maintainability:
+    validations:
+      required: true
+
+  - type: dropdown
+    id: compatibility
+    attributes:
+      label: "Backward Compatibility"
+      description: Select the anticipated compatibility impact.
+      options:
+        - No Compatibility Impact
+        - Fully Backward Compatible
+        - Requires Migration
+        - Requires Deprecation
+        - Potential Breaking Change
+        - Breaking Change
+        - Requires Further Assessment
+    validations:
+      required: false
+
+  - type: textarea
+    id: risks
+    attributes:
+      label: "Risks and Trade-offs"
+      description: Identify potential disadvantages, implementation complexity, and long-term risks.
+      placeholder: |
+        Technical risks:
+        Architectural complexity:
+        Maintenance overhead:
+        Compatibility risks:
+        Performance trade-offs:
+        Adoption challenges:
+        Mitigation options:
+    validations:
+      required: false
+
+  - type: textarea
+    id: limitations
+    attributes:
+      label: "Limitations and Non-Goals"
+      description: Define known limitations and areas outside the scope of this proposal.
+      placeholder: |
+        Known limitations:
+        - ...
+
+        Explicitly excluded functionality:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: open-questions
+    attributes:
+      label: "Open Questions"
+      description: Identify unresolved questions that require feedback or further investigation.
+      placeholder: |
+        - Question 1
+        - Question 2
+        - Question 3
+    validations:
+      required: false
+
+  - type: dropdown
+    id: recommended-next-step
+    attributes:
+      label: "Recommended Next Step"
+      description: Select the recommended direction for further evaluation.
+      multiple: true
+      options:
+        - Community Discussion
+        - Maintainer Review
+        - Technical Investigation
+        - Research
+        - Experiment / Proof of Concept
+        - Formal RFC
+        - Architecture Review
+        - Security Review
+        - Legal / Compliance Review
+        - Feature Request
+        - Enhancement Request
+        - Implementation Planning
+        - Defer for Future Consideration
+        - To Be Determined
+    validations:
+      required: false
+
+  - type: textarea
+    id: next-steps
+    attributes:
+      label: "Proposed Next Steps"
+      description: Describe the activities required to evaluate or advance this proposal.
+      placeholder: |
+        - [ ] Collect community feedback.
+        - [ ] Evaluate technical feasibility.
+        - [ ] Review architectural implications.
+        - [ ] Prepare a proof of concept.
+        - [ ] Submit a formal RFC if required.
+        - [ ] Create implementation issues.
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "References"
+      description: Include related discussions, specifications, diagrams, research, or existing implementations.
+      placeholder: |
+        - Related discussions
+        - Related issues
+        - Existing RFCs
+        - Architecture Decision Records
+        - External projects
+        - Technical specifications
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include any additional information useful for evaluating this proposal.
+    validations:
+      required: false

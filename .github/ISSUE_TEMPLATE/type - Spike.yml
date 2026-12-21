@@ -1,0 +1,386 @@
+name: 🔍 Spike
+description: Time-boxed technical investigation to resolve uncertainty, evaluate feasibility, or support implementation decisions.
+type: Spike
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for focused, time-boxed investigations
+        intended to resolve a specific technical uncertainty before
+        proceeding with development.
+
+        A spike should produce documented findings, a recommendation,
+        or a clearer understanding of the implementation requirements.
+
+        Any experimental code should remain isolated from
+        production functionality.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version this spike relates to, if applicable.
+      placeholder: "e.g. v1.2.0"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: spike-type
+    attributes:
+      label: "Spike Type"
+      description: Select the primary focus of this investigation.
+      options:
+        - Technical Investigation
+        - Architecture Evaluation
+        - Proof of Concept
+        - Feasibility Study
+        - Performance Investigation
+        - Memory Management Investigation
+        - Algorithm Evaluation
+        - Data Structure Evaluation
+        - Rust Language Feature Evaluation
+        - Crate / Library Evaluation
+        - Dependency Evaluation
+        - API Design Investigation
+        - Integration Analysis
+        - Compatibility Investigation
+        - Concurrency Investigation
+        - Asynchronous Execution
+        - Platform Support
+        - Infrastructure Investigation
+        - Development Tooling
+        - Implementation Complexity Assessment
+        - Risk Assessment
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: affected-component
+    attributes:
+      label: "Affected Component"
+      description: Specify the crate, module, component, or technology being investigated.
+      placeholder: "e.g. vulcan-foundation or vulcan-runtime"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Relevant Architectural Layers"
+      description: Select the architectural layers relevant to this investigation.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Not Applicable
+        - To Be Determined
+    validations:
+      required: false
+
+  - type: dropdown
+    id: timebox
+    attributes:
+      label: "Timebox"
+      description: Select the maximum planned effort for this investigation.
+      options:
+        - 1 Hour
+        - 2 Hours
+        - 4 Hours
+        - 1 Working Day
+        - 2 Working Days
+        - 3 Working Days
+        - 5 Working Days
+        - Custom
+    validations:
+      required: true
+
+  - type: input
+    id: custom-timebox
+    attributes:
+      label: "Custom Timebox"
+      description: Specify the maximum investigation duration if Custom was selected.
+      placeholder: "e.g. 6 hours"
+    validations:
+      required: false
+
+  - type: input
+    id: related-issue
+    attributes:
+      label: "Related or Blocked Issue"
+      description: Reference the issue, feature, or proposal that requires this investigation.
+      placeholder: "#123"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: expected-deliverables
+    attributes:
+      label: "Expected Deliverables"
+      description: Select the expected outputs of this spike.
+      multiple: true
+      options:
+        - Technical Findings
+        - Feasibility Assessment
+        - Implementation Recommendation
+        - Complexity Estimate
+        - Risk Assessment
+        - Technology Comparison
+        - Dependency Assessment
+        - Proof of Concept
+        - Prototype
+        - Benchmark Results
+        - Architecture Diagram
+        - API Design Draft
+        - Implementation Plan
+        - Follow-up Issues
+        - Other
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have searched existing research, experiments, and related spikes.
+          required: true
+        - label: This spike addresses a specific technical uncertainty.
+          required: true
+        - label: This investigation is time-boxed.
+          required: true
+        - label: This spike does not introduce production changes.
+          required: true
+
+  - type: textarea
+    id: question
+    attributes:
+      label: "Investigation Question"
+      description: Define the specific question this spike should answer.
+      placeholder: |
+        What exactly needs to be determined?
+        What uncertainty prevents development from proceeding?
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: "Context"
+      description: Explain why this investigation is necessary.
+      placeholder: |
+        Current situation:
+        Existing limitations:
+        Technical uncertainty:
+        Affected development tasks:
+    validations:
+      required: true
+
+  - type: textarea
+    id: decision
+    attributes:
+      label: "Decision to Support"
+      description: Describe the decision that depends on the outcome of this spike.
+      placeholder: |
+        What decision must be made?
+        Which alternatives are being considered?
+        What information is currently missing?
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: "Investigation Scope"
+      description: Define the boundaries of this investigation.
+      placeholder: |
+        Included:
+        - ...
+
+        Excluded:
+        - ...
+
+        Assumptions:
+        - ...
+
+        Constraints:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: approach
+    attributes:
+      label: "Investigation Approach"
+      description: Explain how the investigation will be performed within the allocated timebox.
+      placeholder: |
+        1. Review relevant documentation.
+        2. Identify possible approaches.
+        3. Perform focused technical validation.
+        4. Compare results.
+        5. Document findings.
+    validations:
+      required: true
+
+  - type: textarea
+    id: technical-considerations
+    attributes:
+      label: "Technical Considerations"
+      description: Identify relevant Vulcan and Rust technical constraints.
+      placeholder: |
+        Architectural boundaries:
+        Rust stable compatibility:
+        MSRV requirements:
+        Ownership and borrowing:
+        Memory safety:
+        Performance:
+        Dependency implications:
+        Platform compatibility:
+    validations:
+      required: false
+
+  - type: textarea
+    id: exit-criteria
+    attributes:
+      label: "Exit Criteria"
+      description: Define when the investigation can be considered complete.
+      placeholder: |
+        - [ ] Investigation question evaluated.
+        - [ ] Relevant alternatives assessed.
+        - [ ] Technical constraints identified.
+        - [ ] Findings documented.
+        - [ ] Recommendation or remaining uncertainty recorded.
+        - [ ] Follow-up actions identified.
+    validations:
+      required: true
+
+  - type: textarea
+    id: findings
+    attributes:
+      label: "Findings"
+      description: Document results, observations, measurements, and technical insights when available.
+      placeholder: |
+        Key findings:
+        - ...
+
+        Supporting evidence:
+        - ...
+
+        Identified limitations:
+        - ...
+
+        Remaining uncertainties:
+        - ...
+    validations:
+      required: false
+
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: "Investigation Outcome"
+      description: Select the outcome once the spike has been completed.
+      options:
+        - Pending Investigation
+        - Feasible
+        - Feasible with Constraints
+        - Not Feasible
+        - Inconclusive
+        - Further Investigation Required
+        - Timebox Exhausted
+    validations:
+      required: false
+
+  - type: textarea
+    id: conclusion
+    attributes:
+      label: "Conclusion and Recommendation"
+      description: Summarize the findings and recommend the next course of action.
+      placeholder: |
+        Answer to the investigation question:
+        Recommended approach:
+        Supporting reasoning:
+        Implementation implications:
+        Remaining risks:
+    validations:
+      required: false
+
+  - type: textarea
+    id: estimation
+    attributes:
+      label: "Implementation Estimate"
+      description: Provide a preliminary implementation estimate if sufficient information is available.
+      placeholder: |
+        Estimated effort:
+        Implementation complexity:
+        Required dependencies:
+        Required expertise:
+        Remaining uncertainties:
+    validations:
+      required: false
+
+  - type: dropdown
+    id: recommended-next-step
+    attributes:
+      label: "Recommended Next Step"
+      description: Select the recommended actions following this spike.
+      multiple: true
+      options:
+        - Proceed with Implementation
+        - Create a Feature Request
+        - Create an Enhancement Request
+        - Create a Refactoring Issue
+        - Create an Optimization Issue
+        - Create an Integration Issue
+        - Conduct Further Research
+        - Conduct an Experiment
+        - Submit a Proposal
+        - Prepare an RFC
+        - Request Architecture Review
+        - Defer Implementation
+        - Discontinue Investigation
+        - No Further Action
+    validations:
+      required: false
+
+  - type: textarea
+    id: next-steps
+    attributes:
+      label: "Follow-up Actions"
+      description: Describe the specific tasks required after completing this spike.
+      placeholder: |
+        - [ ] Update the related issue.
+        - [ ] Document the selected approach.
+        - [ ] Create implementation tasks.
+        - [ ] Remove temporary experimental code.
+        - [ ] Record unresolved questions.
+    validations:
+      required: false
+
+  - type: textarea
+    id: references
+    attributes:
+      label: "References"
+      description: Include relevant documentation, research, experiments, specifications, or related issues.
+      placeholder: |
+        - Official documentation
+        - Related research
+        - Related experiments
+        - Technical specifications
+        - External implementations
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include diagrams, code snippets, benchmarks, or other supporting information.
+    validations:
+      required: false

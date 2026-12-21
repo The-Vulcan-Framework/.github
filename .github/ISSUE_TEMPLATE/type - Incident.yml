@@ -1,0 +1,461 @@
+name: 🚨 Incident Report
+description: Report operational incidents, service disruptions, runtime failures, or unexpected behavior affecting The Vulcan Framework ecosystem.
+type: Incident
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Use this template to report operational incidents, service
+        disruptions, or unexpected failures affecting Vulcan components,
+        applications, infrastructure, or users.
+
+        > [!WARNING]
+        > Remove credentials, personal information, customer data,
+        > and other sensitive information before submitting.
+        >
+        > Report suspected security vulnerabilities privately through
+        > our [Security Policy](https://github.com/The-Vulcan-Framework/.github/blob/master/.github/SECURITY.md).
+
+        For general assistance, consult our
+        [Support Guidelines](https://github.com/The-Vulcan-Framework/.github/blob/master/.github/SUPPORT.md).
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version where the incident occurred, if known.
+      placeholder: "e.g. v1.2.0, develop, or commit SHA"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: incident-type
+    attributes:
+      label: "Incident Type"
+      description: Select all applicable incident categories.
+      multiple: true
+      options:
+        - Service Disruption
+        - Service Outage
+        - Functional Issue
+        - Runtime Failure
+        - Panic / Crash
+        - Performance Degradation
+        - Resource Exhaustion
+        - Memory Leak
+        - Deadlock
+        - Configuration Issue
+        - Dependency Issue
+        - Compatibility Issue
+        - Integration Failure
+        - Network Connectivity
+        - Data Integrity Issue
+        - Deployment Failure
+        - Build Failure
+        - Infrastructure Issue
+        - CI/CD Failure
+        - Other
+        - Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: severity
+    attributes:
+      label: "Incident Severity"
+      description: Select the estimated severity based on the observed impact.
+      options:
+        - Informational - No immediate operational impact
+        - Low - Minor disruption with limited impact
+        - Medium - Degraded functionality or performance
+        - High - Partial outage or significant disruption
+        - Critical - Complete outage, widespread failure, or severe data loss
+        - Unknown - Requires assessment
+    validations:
+      required: true
+
+  - type: dropdown
+    id: incident-status
+    attributes:
+      label: "Incident Status"
+      description: Select the current status of the incident, if known.
+      options:
+        - Investigating
+        - Identified
+        - Mitigated
+        - Monitoring
+        - Resolved
+        - Unknown
+    validations:
+      required: false
+
+  - type: dropdown
+    id: detection-source
+    attributes:
+      label: "Detection Source"
+      description: Select how the incident was initially detected.
+      multiple: true
+      options:
+        - User Report
+        - Customer Report
+        - Monitoring System
+        - Automated Alert
+        - Application Logs
+        - System Logs
+        - CI/CD Pipeline
+        - Automated Testing
+        - Internal Testing
+        - Manual Observation
+        - External Service
+        - Other
+    validations:
+      required: false
+
+  - type: dropdown
+    id: architectural-layer
+    attributes:
+      label: "Affected Architectural Layers"
+      description: Select the architectural layers affected by the incident.
+      multiple: true
+      options:
+        - L0 — Standard
+        - L1 — Foundation
+        - L2 — Runtime
+        - L3 — Capability
+        - L4 — Adapter
+        - L5 — Application
+        - Infrastructure / Tooling
+        - CI/CD
+        - Unknown
+    validations:
+      required: false
+
+  - type: dropdown
+    id: product-edition
+    attributes:
+      label: "Affected Product Editions"
+      description: Select the Vulcan editions affected by this incident.
+      multiple: true
+      options:
+        - Standard
+        - Professional
+        - Enterprise
+        - Edition-independent
+        - Unknown
+    validations:
+      required: false
+
+  - type: input
+    id: affected-component
+    attributes:
+      label: "Affected Component"
+      description: Specify the affected crate, module, application, service, or infrastructure component.
+      placeholder: "e.g. vulcan-runtime, HTTP adapter, or deployment pipeline"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: environment
+    attributes:
+      label: "Affected Environment"
+      description: Select all environments where the incident occurred.
+      multiple: true
+      options:
+        - Local
+        - Development
+        - Testing
+        - Staging
+        - Production
+        - CI/CD
+        - Other
+        - Unknown
+    validations:
+      required: false
+
+  - type: dropdown
+    id: operating-system
+    attributes:
+      label: "Operating System"
+      description: Select the affected operating systems.
+      multiple: true
+      options:
+        - Windows
+        - Linux
+        - macOS
+        - FreeBSD
+        - Android
+        - iOS
+        - Platform-independent
+        - Other
+        - Unknown
+    validations:
+      required: false
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: "Incident Frequency"
+      description: Select how frequently the incident occurs.
+      options:
+        - Single Occurrence
+        - Intermittent
+        - Recurring
+        - Continuous
+        - Unknown
+    validations:
+      required: false
+
+  - type: input
+    id: incident-start
+    attributes:
+      label: "Incident Start Time"
+      description: Enter when the incident began, preferably in UTC.
+      placeholder: "YYYY-MM-DD HH:MM UTC"
+    validations:
+      required: false
+
+  - type: input
+    id: incident-end
+    attributes:
+      label: "Incident End Time"
+      description: Enter when the incident ended, if resolved.
+      placeholder: "YYYY-MM-DD HH:MM UTC or Ongoing"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have checked for existing reports of this incident.
+          required: false
+        - label: I have removed sensitive information from the submitted report and attachments.
+          required: true
+
+  - type: textarea
+    id: incident-summary
+    attributes:
+      label: "Incident Summary"
+      description: Provide a clear and concise description of the incident.
+      placeholder: |
+        What happened?
+        What symptoms were observed?
+        Is the incident still ongoing?
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: "Impact Assessment"
+      description: Describe who or what is affected by this incident.
+      placeholder: |
+        Affected systems or services:
+        Affected functionality:
+        Estimated number of affected users:
+        Service availability:
+        Data integrity implications:
+        Business or operational impact:
+    validations:
+      required: true
+
+  - type: textarea
+    id: timeline
+    attributes:
+      label: "Incident Timeline"
+      description: Provide a chronological sequence of events using UTC timestamps where possible.
+      placeholder: |
+        YYYY-MM-DD HH:MM UTC - Incident started
+        YYYY-MM-DD HH:MM UTC - Incident detected
+        YYYY-MM-DD HH:MM UTC - Investigation started
+        YYYY-MM-DD HH:MM UTC - Mitigation applied
+        YYYY-MM-DD HH:MM UTC - Service restored
+        YYYY-MM-DD HH:MM UTC - Incident resolved
+    validations:
+      required: false
+
+  - type: textarea
+    id: technical-environment
+    attributes:
+      label: "Technical Environment"
+      description: Provide relevant technical environment and configuration details.
+      placeholder: |
+        Operating system version:
+        CPU architecture:
+        Rust version:
+        Cargo version:
+        Compilation target:
+        Build profile:
+        Enabled Cargo features:
+        Deployment type:
+        Runtime environment:
+        Relevant dependencies:
+        Configuration details:
+    validations:
+      required: false
+
+  - type: textarea
+    id: recent-changes
+    attributes:
+      label: "Recent Changes"
+      description: Describe any changes that occurred before the incident.
+      placeholder: |
+        Recent deployments:
+        Dependency updates:
+        Configuration changes:
+        Infrastructure changes:
+        Operating system updates:
+        Traffic or workload changes:
+    validations:
+      required: false
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: "Steps to Reproduce"
+      description: Describe how the incident can be reproduced in an appropriate test environment, if possible.
+      placeholder: |
+        1. ...
+        2. ...
+        3. ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Logs / Diagnostic Output"
+      description: Include relevant sanitized application logs, error messages, panic reports, or backtraces.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: monitoring
+    attributes:
+      label: "Monitoring and Metrics"
+      description: Provide relevant monitoring data, performance measurements, or observed anomalies.
+      placeholder: |
+        CPU usage:
+        Memory usage:
+        Disk usage:
+        Network activity:
+        Response times:
+        Error rates:
+        Request throughput:
+        Resource availability:
+    validations:
+      required: false
+
+  - type: textarea
+    id: investigation
+    attributes:
+      label: "Investigation"
+      description: Describe diagnostic steps already performed and their results.
+      placeholder: |
+        Investigation steps:
+        - ...
+
+        Findings:
+        - ...
+
+        Causes ruled out:
+        - ...
+    validations:
+      required: false
+
+  - type: dropdown
+    id: root-cause-status
+    attributes:
+      label: "Root Cause Status"
+      description: Select the current state of the root cause investigation.
+      options:
+        - Unknown
+        - Under Investigation
+        - Suspected
+        - Confirmed
+        - Not Applicable
+    validations:
+      required: false
+
+  - type: textarea
+    id: root-cause
+    attributes:
+      label: "Root Cause Analysis"
+      description: Describe the suspected or confirmed cause and any contributing factors.
+      placeholder: |
+        Primary cause:
+        Contributing factors:
+        Supporting evidence:
+        Remaining uncertainties:
+    validations:
+      required: false
+
+  - type: textarea
+    id: mitigation
+    attributes:
+      label: "Mitigation / Workaround"
+      description: Describe temporary measures applied to reduce the impact of the incident.
+      placeholder: |
+        Actions taken:
+        Results:
+        Remaining limitations:
+        Temporary restrictions:
+    validations:
+      required: false
+
+  - type: textarea
+    id: resolution
+    attributes:
+      label: "Resolution and Recovery"
+      description: Describe how normal operation was restored, if applicable.
+      placeholder: |
+        Resolution steps:
+        Recovery procedure:
+        Service restoration time:
+        Recovery verification:
+        Remaining issues:
+    validations:
+      required: false
+
+  - type: textarea
+    id: preventive-measures
+    attributes:
+      label: "Preventive Measures"
+      description: Suggest improvements that could prevent recurrence or reduce future impact.
+      placeholder: |
+        - Additional monitoring
+        - Improved alerting
+        - Regression tests
+        - Configuration validation
+        - Resource management improvements
+        - Recovery procedure improvements
+    validations:
+      required: false
+
+  - type: textarea
+    id: follow-up
+    attributes:
+      label: "Follow-up Actions"
+      description: Identify outstanding tasks required after the incident.
+      placeholder: |
+        - [ ] Complete root cause analysis.
+        - [ ] Implement a permanent fix.
+        - [ ] Add regression tests.
+        - [ ] Improve monitoring and alerting.
+        - [ ] Update troubleshooting documentation.
+        - [ ] Prepare an incident postmortem.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include sanitized screenshots, monitoring graphs, references, related issues, or other relevant information.
+    validations:
+      required: false

@@ -1,0 +1,171 @@
+name: 🧩 Task
+description: General tasks and work items that do not fit a more specific issue type within The Vulcan Framework ecosystem.
+type: Task
+
+body:
+
+  - type: markdown
+    attributes:
+      value: |
+        Use this template for general technical, organizational,
+        or implementation tasks within The Vulcan Framework.
+
+        Select a more specific issue template whenever an
+        appropriate category is available.
+
+  - type: input
+    id: version
+    attributes:
+      label: "Affected Version"
+      description: Enter the version where this task applies, if relevant.
+      placeholder: "e.g. v1.2.0"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: task-type
+    attributes:
+      label: "Task Type"
+      description: Select the primary nature of this task.
+      options:
+        - Implementation Task
+        - Configuration Task
+        - Setup Task
+        - Migration Task
+        - Investigation Task
+        - Analysis Task
+        - Verification Task
+        - Testing Task
+        - Coordination Task
+        - Administrative Task
+        - Organizational Task
+        - Repository Management
+        - Resource Management
+        - Infrastructure Task
+        - Development Tooling
+        - Release Preparation
+        - Follow-up Task
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: task-scope
+    attributes:
+      label: "Task Scope"
+      description: Select the scope of this task.
+      options:
+        - Single File
+        - Single Module
+        - Single Component
+        - Single Crate
+        - Single Repository
+        - Multiple Repositories
+        - Framework-wide
+        - Organization-wide
+        - Other
+    validations:
+      required: false
+
+  - type: input
+    id: parent-issue
+    attributes:
+      label: "Parent Issue"
+      description: Reference the parent issue or larger work item, if applicable.
+      placeholder: "#123 or organization/repository#123"
+    validations:
+      required: false
+
+  - type: input
+    id: affected-component
+    attributes:
+      label: "Affected Component"
+      description: Specify the affected repository, crate, module, service, or resource.
+      placeholder: "e.g. vulcan-foundation, CI/CD, or repository configuration"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: precheck
+    attributes:
+      label: "Pre-check"
+      description: Please confirm before submitting.
+      options:
+        - label: I have searched existing issues for similar tasks.
+          required: true
+        - label: This task does not clearly belong to another issue type.
+          required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: "Description"
+      description: Describe the work that needs to be completed.
+      placeholder: |
+        What needs to be done?
+        What is the current situation?
+        Why is this task necessary?
+    validations:
+      required: true
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: "Objective"
+      description: Define the goal and expected outcome of this task.
+      placeholder: |
+        What should be achieved?
+        What should be available or completed afterward?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps / Execution Plan"
+      description: Break down the work into actionable steps.
+      placeholder: |
+        - [ ] Task 1
+        - [ ] Task 2
+        - [ ] Task 3
+    validations:
+      required: false
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: "Dependencies / Blockers"
+      description: Identify prerequisites, dependencies, or issues that may prevent completion.
+      placeholder: |
+        Prerequisites:
+        - ...
+
+        Blocked by:
+        - ...
+
+        Related tasks:
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: "Acceptance Criteria"
+      description: Define the conditions that must be satisfied to consider this task complete.
+      placeholder: |
+        - [ ] Required work completed.
+        - [ ] Expected outcome achieved.
+        - [ ] Relevant changes verified.
+        - [ ] Documentation updated where necessary.
+        - [ ] Follow-up tasks identified.
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: "Additional Context"
+      description: Include relevant notes, references, screenshots, links, or supporting information.
+    validations:
+      required: false
