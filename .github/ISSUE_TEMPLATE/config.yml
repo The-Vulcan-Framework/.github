@@ -1,0 +1,52 @@
+blank_issues_enabled: false
+
+contact_links:
+
+  # Governance Broadcast
+  - name: 📢 Announcements
+    url: https://github.com/orgs/The-Vulcan-Framework/discussions/categories/announcements
+    about: Official organizational announcements, release notices, scheduled maintenance, governance decisions, and important updates published by maintainers or administrators.
+
+  - name: 📰 News
+    url: https://github.com/orgs/The-Vulcan-Framework/discussions/categories/news
+    about: Community news, ecosystem updates, project highlights, development milestones, and general informational posts related to Vulcan projects and initiatives.
+
+  # Community Input
+  - name: ❓ Q&A
+    url: https://github.com/orgs/The-Vulcan-Framework/discussions/categories/q-a
+    about: Ask questions, seek technical guidance, clarify implementation details, or get help from the Vulcan community and maintainers.
+
+  - name: ⁉️ Suggestions
+    url: https://github.com/orgs/The-Vulcan-Framework/discussions/categories/suggestions
+    about: Submit actionable suggestions for improvements, optimizations, refactoring, usability enhancements, developer experience, or existing functionality.
+
+  - name: 🎈 Ideas
+    url: https://github.com/orgs/The-Vulcan-Framework/discussions/categories/ideas
+    about: Share new concepts, feature ideas, architectural directions, experimental approaches, or creative proposals for expanding the Vulcan ecosystem.
+
+  # Technical Design
+  - name: ♨️ RFC
+    url: https://github.com/orgs/The-Vulcan-Framework/discussions/categories/rfc
+    about: Submit Requests for Comments on architectural decisions, technical standards, public APIs, experimental features, breaking changes, or major implementation proposals.
+
+  # Operations
+  - name: ❗ Incident
+    url: https://github.com/orgs/The-Vulcan-Framework/discussions/categories/incident
+    about: Report and discuss operational incidents, service disruptions, regressions, unexpected behavior, or other non-security issues affecting Vulcan projects or infrastructure.
+
+  - name: 🛠 Maintenance
+    url: https://github.com/orgs/The-Vulcan-Framework/discussions/categories/maintenance
+    about: Communicate planned maintenance, infrastructure work, service interruptions, dependency upgrades, migrations, or operational changes affecting the Vulcan ecosystem.
+
+  # Security
+  - name: 🔏 Vulnerabilities
+    url: https://github.com/orgs/The-Vulcan-Framework/discussions/categories/vulnerabilities
+    about: Discuss publicly disclosed vulnerabilities, dependency risks, security hardening, preventive measures, and remediation strategies. Report undisclosed vulnerabilities privately.
+
+  - name: 🛡️ Security Advisories
+    url: https://github.com/orgs/The-Vulcan-Framework/discussions/categories/security-advisories
+    about: Official security notices, mitigation guidance, patched vulnerabilities, affected versions, exposure assessments, and security announcements published by maintainers.
+
+  - name: 🔐 Report a Security Vulnerability
+    url: https://github.com/The-Vulcan-Framework/.github/blob/master/.github/SECURITY.md
+    about: Report suspected or undisclosed security vulnerabilities privately in accordance with the official Vulcan Security Policy.
