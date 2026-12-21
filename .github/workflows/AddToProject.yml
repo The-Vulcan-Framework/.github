@@ -1,0 +1,49 @@
+name: Add to project
+
+on:
+  workflow_call:
+    inputs:
+      projectNumber:
+        description: GitHub organization project number.
+        required: false
+        type: number
+        default: 2
+
+      labeled:
+        description: Comma-separated list of labels used to filter issues and pull requests.
+        required: false
+        type: string
+        default: ''
+
+      labelOperator:
+        description: Label matching operator (AND, OR, NOT).
+        required: false
+        type: string
+        default: 'OR'
+
+    secrets:
+      GH_TOKEN:
+        description: GitHub token with access to the organization project.
+        required: true
+
+permissions: {}
+
+jobs:
+  add-to-project:
+
+    # -------------------------
+    # ADD TO PROJECT
+    # -------------------------
+
+    name: Add issue or pull request to project
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Add to GitHub Project
+        uses: actions/add-to-project@v2.0.1
+        with:
+          project-url: https://github.com/orgs/The-Vulcan-Framework/projects/${{ inputs.projectNumber }}
+          github-token: ${{ secrets.GH_TOKEN }}
+          labeled: ${{ inputs.labeled }}
+          label-operator: ${{ inputs.labelOperator }}
