@@ -1,0 +1,42 @@
+name: Audit
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+
+    # -------------------------
+    # SECURITY AUDIT
+    # -------------------------
+
+    name: Security Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+
+      # -------------------------
+      # CHECKOUT & INSTALL
+      # -------------------------
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Cargo Audit
+        uses: taiki-e/install-action@cargo-audit
+
+      # -------------------------
+      # AUDIT
+      # -------------------------
+
+      - name: Display Cargo Audit Version
+        run: cargo audit --version
+
+      - name: Audit Dependencies
+        run: cargo audit
