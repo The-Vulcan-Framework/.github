@@ -63,20 +63,67 @@ jobs:
 
       - name: Generate Coverage Reports
         id: report
+        env:
+          CARGO_TERM_COLOR: never
         run: |
           mkdir -p target/llvm-cov
+
           echo '## Code Coverage' >> "$GITHUB_STEP_SUMMARY"
-          echo '```text' >> "$GITHUB_STEP_SUMMARY"
-          cargo llvm-cov report | tee -a "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cargo llvm-cov report --lcov --output-path target/llvm-cov/lcov.info
-          if grep -q '^DA:' target/llvm-cov/lcov.info; then
-            echo "measurable=true" >> "$GITHUB_OUTPUT"
-            cargo llvm-cov report --html
+
+          # -------------------------
+          # COVERAGE AVAILABILITY
+          # -------------------------
+
+          log=target/llvm-cov/report.err
+
+          if cargo llvm-cov report > target/llvm-cov/summary.txt 2>"$log"; then
+            cat "$log" >&2
           else
-            echo "measurable=false" >> "$GITHUB_OUTPUT"
-            echo "No executable lines in LCOV. Skipping HTML and Codecov." >> "$GITHUB_STEP_SUMMARY"
+            status=$?
+            cat "$log" >&2
+
+            if grep -Eq "^error: failed to load coverage: .*: no coverage data found$" "$log"; then
+              echo "measurable=false" >> "$GITHUB_OUTPUT"
+              echo "::warning::No coverage data available."
+              echo "No coverage data available. Skipping coverage reports and Codecov." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+
+            exit "$status"
           fi
+
+          # -------------------------
+          # COVERAGE SUMMARY
+          # -------------------------
+
+          {
+            echo '```text'
+            cat target/llvm-cov/summary.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          # -------------------------
+          # LCOV REPORT
+          # -------------------------
+
+          cargo llvm-cov report --lcov --output-path target/llvm-cov/lcov.info
+
+          test -f target/llvm-cov/lcov.info
+
+          if ! grep -q '^DA:' target/llvm-cov/lcov.info; then
+            echo "measurable=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::No executable lines found."
+            echo "No executable lines found. Skipping HTML and Codecov." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          # -------------------------
+          # HTML REPORT
+          # -------------------------
+
+          cargo llvm-cov report --html
+
+          echo "measurable=true" >> "$GITHUB_OUTPUT"
 
       - name: Upload Coverage Reports
         if: steps.report.outputs.measurable == 'true'
