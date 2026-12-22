@@ -1,0 +1,22 @@
+name: Rustfmt
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  rustfmt:
+
+    # -------------------------
+    # RUSTFMT
+    # -------------------------
+
+    uses: ./.github/workflows/RunCommandOnMatrix.yml
+    with:
+      title: Rustfmt
+      operatingSystems: '["ubuntu-latest"]'
+      components: rustfmt
+      cache: false
+      command: cargo fmt --all -- --check
