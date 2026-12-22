@@ -1,0 +1,21 @@
+name: MSRV
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  msrv:
+
+    # -------------------------
+    # MINIMUM SUPPORTED RUST VERSION
+    # -------------------------
+
+    uses: ./.github/workflows/RunCommandOnMatrix.yml
+    with:
+      title: MSRV
+      operatingSystems: '["ubuntu-latest"]'
+      toolchains: '["msrv"]'
+      command: cargo check --locked --workspace --all-targets --all-features

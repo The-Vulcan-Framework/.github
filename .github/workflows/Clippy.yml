@@ -1,0 +1,21 @@
+name: Clippy
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  clippy:
+
+    # -------------------------
+    # CLIPPY
+    # -------------------------
+
+    uses: ./.github/workflows/RunCommandOnMatrix.yml
+    with:
+      title: Clippy
+      operatingSystems: '["ubuntu-latest"]'
+      components: clippy
+      command: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings

@@ -1,0 +1,169 @@
+name: Run Command on Matrix
+
+on:
+  workflow_call:
+    inputs:
+      title:
+        description: Display name of the command being executed.
+        type: string
+        required: true
+
+      operatingSystems:
+        description: JSON array of operating systems to run on.
+        type: string
+        required: false
+        default: '["ubuntu-latest", "windows-latest", "macos-latest"]'
+
+      toolchains:
+        description: JSON array of Rust toolchains to use.
+        type: string
+        required: false
+        default: '["stable"]'
+
+      components:
+        description: Comma-separated list of additional Rust components.
+        type: string
+        required: false
+        default: ''
+
+      targets:
+        description: Comma-separated list of additional Rust compilation targets.
+        type: string
+        required: false
+        default: ''
+
+      command:
+        description: Trusted shell command to execute.
+        type: string
+        required: true
+
+      cache:
+        description: Enable Cargo dependency caching.
+        type: boolean
+        required: false
+        default: true
+
+      timeoutMinutes:
+        description: Maximum execution time in minutes.
+        type: number
+        required: false
+        default: 15
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+  RUST_BACKTRACE: "1"
+
+jobs:
+  run:
+    name: ${{ inputs.title }} - Rust ${{ matrix.toolchain }} - ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: ${{ inputs.timeoutMinutes }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.operatingSystems) }}
+        toolchain: ${{ fromJSON(inputs.toolchains) }}
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+
+      # -------------------------
+      # CHECKOUT
+      # -------------------------
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      # -------------------------
+      # RUST CONFIGURATION
+      # -------------------------
+
+      - name: Resolve Rust Toolchain
+        env:
+          TOOLCHAIN: ${{ matrix.toolchain }}
+        run: |
+          if [[ "$TOOLCHAIN" == "msrv" ]]; then
+            TOOLCHAIN=$(python - <<'PY'
+          import re
+          import tomllib
+
+          with open("Cargo.toml", "rb") as file:
+              manifest = tomllib.load(file)
+
+          version = manifest.get("package", {}).get("rust-version")
+
+          if not isinstance(version, str) or not re.fullmatch(r"\d+\.\d+(?:\.\d+)?", version):
+              raise SystemExit("::error::Invalid or missing rust-version in Cargo.toml")
+
+          if version.count(".") == 1:
+              version += ".0"
+
+          print(version)
+          PY
+            )
+          fi
+
+          echo "RUSTUP_TOOLCHAIN=$TOOLCHAIN" >> "$GITHUB_ENV"
+          echo "Selected Rust toolchain: $TOOLCHAIN"
+
+      # -------------------------
+      # RUST INSTALLATION
+      # -------------------------
+
+      - name: Install Rust Toolchain
+        env:
+          COMPONENTS: ${{ inputs.components }}
+          TARGETS: ${{ inputs.targets }}
+        run: |
+          args=(--profile minimal)
+
+          if [[ -n "$COMPONENTS" ]]; then
+            args+=(--component "$COMPONENTS")
+          fi
+
+          if [[ -n "$TARGETS" ]]; then
+            args+=(--target "$TARGETS")
+          fi
+
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" "${args[@]}"
+
+      # -------------------------
+      # ENVIRONMENT INFORMATION
+      # -------------------------
+
+      - name: Display Rust Environment
+        run: |
+          rustc --version --verbose
+          cargo --version
+          rustup show active-toolchain
+          rustup component list --installed
+          rustup target list --installed
+
+      # -------------------------
+      # CARGO CACHE
+      # -------------------------
+
+      - name: Cache Cargo Dependencies
+        if: inputs.cache
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.toolchain }}-${{ inputs.title }}
+
+      # -------------------------
+      # EXECUTE COMMAND
+      # -------------------------
+
+      - name: ${{ inputs.title }}
+        env:
+          COMMAND: ${{ inputs.command }}
+        run: bash -eo pipefail -c "$COMMAND"
