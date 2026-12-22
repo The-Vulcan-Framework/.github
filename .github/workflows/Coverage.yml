@@ -1,0 +1,129 @@
+name: Coverage
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    name: Code Coverage
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      measurable: ${{ steps.report.outputs.measurable }}
+
+    env:
+      CARGO_TERM_COLOR: always
+      CARGO_INCREMENTAL: "0"
+      RUST_BACKTRACE: "1"
+      RUSTUP_TOOLCHAIN: stable
+
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+
+      # -------------------------
+      # CHECKOUT & INSTALL
+      # -------------------------
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Rust Toolchain
+        run: rustup toolchain install stable --profile minimal --component llvm-tools-preview
+
+      - name: Install Cargo LLVM Coverage
+        uses: taiki-e/install-action@cargo-llvm-cov
+
+      - name: Display Rust Environment
+        run: |
+          rustc --version --verbose
+          cargo --version
+          cargo llvm-cov --version
+
+      - name: Cache Cargo Dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: coverage
+
+      # -------------------------
+      # COVERAGE
+      # -------------------------
+
+      - name: Run Coverage Tests
+        run: |
+          cargo llvm-cov clean --workspace
+          cargo llvm-cov --locked --workspace --all-features --no-report
+
+      - name: Generate Coverage Reports
+        id: report
+        run: |
+          mkdir -p target/llvm-cov
+          echo '## Code Coverage' >> "$GITHUB_STEP_SUMMARY"
+          echo '```text' >> "$GITHUB_STEP_SUMMARY"
+          cargo llvm-cov report | tee -a "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cargo llvm-cov report --lcov --output-path target/llvm-cov/lcov.info
+          if grep -q '^DA:' target/llvm-cov/lcov.info; then
+            echo "measurable=true" >> "$GITHUB_OUTPUT"
+            cargo llvm-cov report --html
+          else
+            echo "measurable=false" >> "$GITHUB_OUTPUT"
+            echo "No executable lines in LCOV. Skipping HTML and Codecov." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload Coverage Reports
+        if: steps.report.outputs.measurable == 'true'
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-report
+          path: |
+            target/llvm-cov/html/
+            target/llvm-cov/lcov.info
+          retention-days: 14
+          if-no-files-found: error
+
+  codecov:
+
+    # -------------------------
+    # CODECOV
+    # -------------------------
+
+    name: Upload to Codecov
+    needs: coverage
+    if: >-
+      needs.coverage.outputs.measurable == 'true' &&
+      github.actor != 'dependabot[bot]' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Download Coverage Reports
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage-report
+          path: target/llvm-cov
+
+      - name: Upload LCOV to Codecov
+        uses: codecov/codecov-action@v5
+        with:
+          use_oidc: true
+          files: ./target/llvm-cov/lcov.info
+          disable_search: true
+          fail_ci_if_error: true
